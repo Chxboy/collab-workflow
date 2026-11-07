@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "collab-workflow",
+  "version": "0.3.1",
+  "description": "模型驱动的项目协作接入、完成核验、授权并行与交接。",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/collab-onboard/SKILL.md",
+      "interface": {
+        "displayName": "协作框架",
+        "shortDescription": "由宿主模型建立项目内协作目录并按需协作",
+        "defaultPrompt": [
+          "在当前项目初始化协作框架"
+        ]
+      }
+    }
+  }
+}

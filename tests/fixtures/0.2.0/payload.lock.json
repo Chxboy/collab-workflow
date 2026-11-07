@@ -1,0 +1,116 @@
+{
+  "framework_version": "0.1.0",
+  "schema_version": 2,
+  "files": [
+    {
+      "path": "resources/framework/protocol/CORE.md",
+      "sha256": "cdc3ef05850b124ceeb78363c3e3c447c2852b02615db90c816e90c071970b41",
+      "source": "framework-frozen-0.1.0/protocol/CORE.md"
+    },
+    {
+      "path": "resources/framework/protocol/ROLES.md",
+      "sha256": "a491e8af696574c6da2f4eb253cbbbaeb3c7fcdcde37412a89e61c163d11b425",
+      "source": "framework-frozen-0.1.0/protocol/ROLES.md"
+    },
+    {
+      "path": "resources/framework/protocol/TEMPLATES.md",
+      "sha256": "bc21c1c1107268fcea7dbe4241913d8db406eb38e8f89b980526ccf9d1afe53f",
+      "source": "framework-frozen-0.1.0/protocol/TEMPLATES.md"
+    },
+    {
+      "path": "resources/framework/protocol/manifest.json",
+      "sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd",
+      "source": "framework-frozen-0.1.0/protocol/manifest.json"
+    },
+    {
+      "path": "resources/framework/project/CONFIG.md",
+      "sha256": "c5ac22df01df53809daf2cfee952c52acfcf17a671023053f3627c8a957a4812",
+      "source": "framework-frozen-0.1.0/project/CONFIG.md"
+    },
+    {
+      "path": "resources/framework/project/TESTING.md",
+      "sha256": "56f80718274f16c09e50d5da3965be086384a098c133cc12a294036a7a9ee3df",
+      "source": "framework-frozen-0.1.0/project/TESTING.md"
+    },
+    {
+      "path": "resources/framework/project/project.schema.json",
+      "sha256": "85a91a63cc95da293d7766505fc687c8391c5b618a1f9ba1b3d893c825c34083",
+      "source": "framework-frozen-0.1.0/project/project.schema.json"
+    },
+    {
+      "path": "resources/framework/project/host-policy.schema.json",
+      "sha256": "087267e54ca48f140bc65bbdd8227474f1dc18eb705082dd2468cb4be9946f97",
+      "source": "framework-frozen-0.1.0/project/host-policy.schema.json"
+    },
+    {
+      "path": "resources/framework/project/host-local.schema.json",
+      "sha256": "d4517ac09d34d4a4baff3bac3604ce890ec0a42ec76235330f0b7743c8855aae",
+      "source": "framework-frozen-0.1.0/project/host-local.schema.json"
+    },
+    {
+      "path": "resources/framework/project/examples/code-project.json",
+      "sha256": "57052be16cc06bd39980d92949a0d3f428179082fdc742648e9b7645ae5ff475",
+      "source": "framework-frozen-0.1.0/project/examples/code-project.json"
+    },
+    {
+      "path": "resources/framework/project/examples/document-project.json",
+      "sha256": "2e474e746807d62031ece21f6d18bb1bbd72019be991ca4d296edfafc3ece255",
+      "source": "framework-frozen-0.1.0/project/examples/document-project.json"
+    },
+    {
+      "path": "resources/framework/project/examples/host-policy.json",
+      "sha256": "396a0794432d76c35d319afc83387af47fad0eaf5ccdb2559260e91c652c9e68",
+      "source": "framework-frozen-0.1.0/project/examples/host-policy.json"
+    },
+    {
+      "path": "resources/framework/project/examples/host-local.json",
+      "sha256": "927e107e2098f1fb7e9bf3dd227ab3a604096951c4be240fe3f9c9cf64987ebb",
+      "source": "framework-frozen-0.1.0/project/examples/host-local.json"
+    },
+    {
+      "path": "resources/framework/hosts/CONTRACT.md",
+      "sha256": "21945828245b0708d7ccb03de609267e260a5ae9351f11cd863e51137fead921",
+      "source": "framework-frozen-0.1.0/hosts/CONTRACT.md"
+    },
+    {
+      "path": "resources/framework/tools/config.mjs",
+      "sha256": "e462758e11b47ab674e8c62be06ca8d16f2c7343712b39741878fce1cf13258f",
+      "source": "framework-frozen-0.1.0/tools/config.mjs"
+    },
+    {
+      "path": "resources/runtime/team-cli/src/team.js",
+      "sha256": "9ce8621089448a3523ceec3181bff2d0dbb23fac5743e92a3e94b525a732bc8a",
+      "source": "team-cli-v2/src/team.js"
+    },
+    {
+      "path": "resources/runtime/team-cli/src/tools.js",
+      "sha256": "43f34839b2d77143bb66e1fbe4be33412bbe6c1f6481393a060ddc9580cf420e",
+      "source": "team-cli-v2/src/tools.js"
+    },
+    {
+      "path": "resources/runtime/team-cli/src/store.js",
+      "sha256": "f6df5c6f78682c9d707379bde5d7a53193158ae417664c25e81f99d621f98b9f",
+      "source": "team-cli-v2/src/store.js"
+    },
+    {
+      "path": "resources/runtime/team-cli/src/state.js",
+      "sha256": "71dc529a5db84e4219adb59c84efa649268aa5d79c41e62d4ff5d823f2ad807a",
+      "source": "team-cli-v2/src/state.js"
+    },
+    {
+      "path": "resources/runtime/team-cli/src/constants.js",
+      "sha256": "3fc841c88f1d2e8719c7356b21ce9b99cab437cf8dc9c594583d3073b647d948",
+      "source": "team-cli-v2/src/constants.js"
+    },
+    {
+      "path": "resources/runtime/team-cli/src/collab.js",
+      "sha256": "2f8f6b688de1aa9c7f6f8d7ff18e1aba35d8cc3009bdc7ba6af54e1c5240a6b6",
+      "source": "team-cli-v2/src/collab.js"
+    },
+    {
+      "path": "resources/runtime/team-cli/package.json",
+      "sha256": "0a7340c6e46faedb60b471ef975cfcfa806506b154b17ef1b8f2eae364eea123",
+      "source": "team-cli-v2/package.json"
+    }
+  ]
+}

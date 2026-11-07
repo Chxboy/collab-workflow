@@ -1,0 +1,14 @@
+{
+  "name": "collab-workflow",
+  "version": "0.3.1",
+  "license": "0BSD",
+  "author": "Chxboy",
+  "type": "module",
+  "main": "index.js",
+  "description": "Model-driven collaboration skills; read-only provider",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+.collab/
+*.zip
+*.zip.sha256
+node_modules/

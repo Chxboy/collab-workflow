@@ -1,0 +1,317 @@
+{
+  "name": "collab-workflow",
+  "version": "0.3.1",
+  "state": "candidate",
+  "files": [
+    {
+      "path": ".zcode-plugin/plugin.json",
+      "sha256": "7288193d99db1f3a72d9d7d254751529d517bc8772e3b28b13ba0106d71a71dc",
+      "bytes": 132
+    },
+    {
+      "path": "ADAPTATIONS.md",
+      "sha256": "dfc7642f28b1629bfd71c6d81e063a3d5b5474652616c08c212a54097388defc",
+      "bytes": 1375
+    },
+    {
+      "path": "commands/collab-init.md",
+      "sha256": "e8d1397d6b97523248545933619630c9c5b951c2686a972446b1f01a013e379a",
+      "bytes": 264
+    },
+    {
+      "path": "compat/0.1.0.json",
+      "sha256": "62b87d90ad62fb52168de137163481689337dc1c2b77ce6e321de4bb19a15afe",
+      "bytes": 4911
+    },
+    {
+      "path": "compat/0.2.0.json",
+      "sha256": "d939db2a7de0296fe621a8817c70cf4581d4500e8aa28e016fafbc620ee4c287",
+      "bytes": 9793
+    },
+    {
+      "path": "compat/0.3.0.json",
+      "sha256": "69012ad8281c8d994d5b2fbe698f991e95562a36de4da8183e7a9b65b1be4773",
+      "bytes": 9793
+    },
+    {
+      "path": "cordis.patch.yml",
+      "sha256": "969656627e21220f15ee11718b235c4ca7a64c81ee554966f92aff17cfc97556",
+      "bytes": 64
+    },
+    {
+      "path": "HOSTS.md",
+      "sha256": "102972e81b117e49ced2af763460fe19d6d7cb4612f8e5f355ef352c167f4ee8",
+      "bytes": 2025
+    },
+    {
+      "path": "index.js",
+      "sha256": "e7207d1833d362070ed93a16377959a1933e9ca88f9d5ebd0c42c018f05af867",
+      "bytes": 2297
+    },
+    {
+      "path": "installation.template.json",
+      "sha256": "ec3b427af5088463f4288533288fd4de75c19f34f51ff8cd8801db97d8d2c22d",
+      "bytes": 4796
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cc5d685b5e84c492cdfdd102fa0e926deff751f439fb1834b0a05e5024bd51eb",
+      "bytes": 657
+    },
+    {
+      "path": "package.json",
+      "sha256": "9b4d49791ba3f33a2986306437f5ac97b6e3accc459ff68ca1e83f7ed08a2f99",
+      "bytes": 287
+    },
+    {
+      "path": "payload.lock.json",
+      "sha256": "44d0dcd0f1b34d17fc43585ae97f5327eea4cd102eb3de1277433869072bb56a",
+      "bytes": 4855
+    },
+    {
+      "path": "plugin.json",
+      "sha256": "5c830ceb254290c27c1c300da63ef6e0cf326c4beca41feb38920d76d9108e1f",
+      "bytes": 578
+    },
+    {
+      "path": "project-release.json",
+      "sha256": "442b2e6fd7225c70d525c467e2b0a663a43d58e1071ca41eb3194918d9fdc0e6",
+      "bytes": 9793
+    },
+    {
+      "path": "README.md",
+      "sha256": "b96077472d710f53162ff13117c7f14740b9e2be5924e9fe32faaeb2872821c1",
+      "bytes": 2820
+    },
+    {
+      "path": "references/role-routing.md",
+      "sha256": "1d166239c4a1986f1b93be87a809bce3878a58e72815cfd570f2cd4b3f9c8bbe",
+      "bytes": 2079
+    },
+    {
+      "path": "resources/framework/hosts/CONTRACT.md",
+      "sha256": "21945828245b0708d7ccb03de609267e260a5ae9351f11cd863e51137fead921",
+      "bytes": 1564
+    },
+    {
+      "path": "resources/framework/project/CONFIG.md",
+      "sha256": "c5ac22df01df53809daf2cfee952c52acfcf17a671023053f3627c8a957a4812",
+      "bytes": 1567
+    },
+    {
+      "path": "resources/framework/project/examples/code-project.json",
+      "sha256": "57052be16cc06bd39980d92949a0d3f428179082fdc742648e9b7645ae5ff475",
+      "bytes": 1025
+    },
+    {
+      "path": "resources/framework/project/examples/document-project.json",
+      "sha256": "2e474e746807d62031ece21f6d18bb1bbd72019be991ca4d296edfafc3ece255",
+      "bytes": 895
+    },
+    {
+      "path": "resources/framework/project/examples/host-local.json",
+      "sha256": "927e107e2098f1fb7e9bf3dd227ab3a604096951c4be240fe3f9c9cf64987ebb",
+      "bytes": 642
+    },
+    {
+      "path": "resources/framework/project/examples/host-policy.json",
+      "sha256": "396a0794432d76c35d319afc83387af47fad0eaf5ccdb2559260e91c652c9e68",
+      "bytes": 178
+    },
+    {
+      "path": "resources/framework/project/host-local.schema.json",
+      "sha256": "d4517ac09d34d4a4baff3bac3604ce890ec0a42ec76235330f0b7743c8855aae",
+      "bytes": 4100
+    },
+    {
+      "path": "resources/framework/project/host-policy.schema.json",
+      "sha256": "087267e54ca48f140bc65bbdd8227474f1dc18eb705082dd2468cb4be9946f97",
+      "bytes": 753
+    },
+    {
+      "path": "resources/framework/project/project.schema.json",
+      "sha256": "85a91a63cc95da293d7766505fc687c8391c5b618a1f9ba1b3d893c825c34083",
+      "bytes": 4761
+    },
+    {
+      "path": "resources/framework/project/TESTING.md",
+      "sha256": "56f80718274f16c09e50d5da3965be086384a098c133cc12a294036a7a9ee3df",
+      "bytes": 1061
+    },
+    {
+      "path": "resources/framework/protocol/CORE.md",
+      "sha256": "cdc3ef05850b124ceeb78363c3e3c447c2852b02615db90c816e90c071970b41",
+      "bytes": 4634
+    },
+    {
+      "path": "resources/framework/protocol/manifest.json",
+      "sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd",
+      "bytes": 436
+    },
+    {
+      "path": "resources/framework/protocol/ROLES.md",
+      "sha256": "a491e8af696574c6da2f4eb253cbbbaeb3c7fcdcde37412a89e61c163d11b425",
+      "bytes": 1223
+    },
+    {
+      "path": "resources/framework/protocol/TEMPLATES.md",
+      "sha256": "bc21c1c1107268fcea7dbe4241913d8db406eb38e8f89b980526ccf9d1afe53f",
+      "bytes": 1198
+    },
+    {
+      "path": "resources/framework/tools/config.mjs",
+      "sha256": "e462758e11b47ab674e8c62be06ca8d16f2c7343712b39741878fce1cf13258f",
+      "bytes": 6353
+    },
+    {
+      "path": "resources/runtime/team-cli/package.json",
+      "sha256": "0a7340c6e46faedb60b471ef975cfcfa806506b154b17ef1b8f2eae364eea123",
+      "bytes": 309
+    },
+    {
+      "path": "resources/runtime/team-cli/src/collab.js",
+      "sha256": "2f8f6b688de1aa9c7f6f8d7ff18e1aba35d8cc3009bdc7ba6af54e1c5240a6b6",
+      "bytes": 58623
+    },
+    {
+      "path": "resources/runtime/team-cli/src/constants.js",
+      "sha256": "3fc841c88f1d2e8719c7356b21ce9b99cab437cf8dc9c594583d3073b647d948",
+      "bytes": 1966
+    },
+    {
+      "path": "resources/runtime/team-cli/src/state.js",
+      "sha256": "71dc529a5db84e4219adb59c84efa649268aa5d79c41e62d4ff5d823f2ad807a",
+      "bytes": 3410
+    },
+    {
+      "path": "resources/runtime/team-cli/src/store.js",
+      "sha256": "f6df5c6f78682c9d707379bde5d7a53193158ae417664c25e81f99d621f98b9f",
+      "bytes": 9389
+    },
+    {
+      "path": "resources/runtime/team-cli/src/team.js",
+      "sha256": "9ce8621089448a3523ceec3181bff2d0dbb23fac5743e92a3e94b525a732bc8a",
+      "bytes": 22341
+    },
+    {
+      "path": "resources/runtime/team-cli/src/tools.js",
+      "sha256": "43f34839b2d77143bb66e1fbe4be33412bbe6c1f6481393a060ddc9580cf420e",
+      "bytes": 49558
+    },
+    {
+      "path": "scripts/build-package.mjs",
+      "sha256": "4553b914bcce1533e1fc5ca9c9b8763faac254e979639ac31eef688341be2a68",
+      "bytes": 1905
+    },
+    {
+      "path": "scripts/check-package.mjs",
+      "sha256": "e47d1f6df76c1714922228dfe20a28b6609c61e886c7a268f52228ebcee5e38b",
+      "bytes": 5666
+    },
+    {
+      "path": "scripts/check-project.mjs",
+      "sha256": "9e470b4ba524752d93833924f4290dc353a0998c6257cb367f8e340c87adcfec",
+      "bytes": 4872
+    },
+    {
+      "path": "scripts/ledger-read.mjs",
+      "sha256": "3573399e0edf69fd35e0b9c46719eb66a5918d77b00be24ca29d67912c07e369",
+      "bytes": 1682
+    },
+    {
+      "path": "scripts/upgrade.mjs",
+      "sha256": "a124928aa700abb283e275b1ec3015bd9e950b1451d04064e7970c40ea799160",
+      "bytes": 9825
+    },
+    {
+      "path": "SKILL_SELECTION.md",
+      "sha256": "ad9de08d6d85a1edfc061bdd33f4bf8d4157ef0426a05a3268ab9f25cae0f15d",
+      "bytes": 1493
+    },
+    {
+      "path": "skills/collab-completion-check/SKILL.md",
+      "sha256": "f2b8e2b80c0cafbca5f8722ed2a0eaeb7c5e5dd14c5e4fda35571da5955788da",
+      "bytes": 1046
+    },
+    {
+      "path": "skills/collab-context-handoff/SKILL.md",
+      "sha256": "e1d4fedf023b4b584ec7137ca2bc62f3c8a53542ac77f6e3a740fa26a80ddc50",
+      "bytes": 1381
+    },
+    {
+      "path": "skills/collab-design/SKILL.md",
+      "sha256": "df8cf24d5e00ff2cc71eb29674750ac210c518e3bb36206bbf7321d730de1fe8",
+      "bytes": 4665
+    },
+    {
+      "path": "skills/collab-onboard/SKILL.md",
+      "sha256": "a2e68d7f49b08ecd97045ca2c62c80b5683695ce8ccd707bd902b8dcb8ad1e95",
+      "bytes": 6755
+    },
+    {
+      "path": "skills/collab-parallel-work/SKILL.md",
+      "sha256": "067fbd5742186cf83de2ec5bd55d122c3e77fd1e5266e79b2f1570af14e98db4",
+      "bytes": 1292
+    },
+    {
+      "path": "skills/collab-upgrade/SKILL.md",
+      "sha256": "bdb86e26b0fe7bb5906647a4b01c8f8e015572f70c4dfe886691ce08888faed8",
+      "bytes": 3329
+    },
+    {
+      "path": "sources.lock.json",
+      "sha256": "a8a45533d20176d34978a39f7f65abe09c18bba353d3150f00e732ef89f56fc9",
+      "bytes": 3920
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "4c8921a3daf660df32f38ca8db1ff5f72712741af932ccb4fdcc0f1c9aafd763",
+      "bytes": 1372
+    },
+    {
+      "path": "third_party/learn-skill/LICENSE",
+      "sha256": "fea4bcfd78494fecb24e6579b6006caa3fd705c74ee789434ccbd26d17a29e68",
+      "bytes": 1071
+    },
+    {
+      "path": "third_party/learn-skill/SOURCE-cordis.patch.yml",
+      "sha256": "61d917cc759f08e313c8940f240345a7330604bcbcb962aa26c53b891d224e11",
+      "bytes": 267
+    },
+    {
+      "path": "third_party/learn-skill/SOURCE-index.js",
+      "sha256": "f5b5f3a7807731aaafdb4be85782731a06ce70ba13da8cf00d8c4d6807ff8ed9",
+      "bytes": 10333
+    },
+    {
+      "path": "third_party/learn-skill/SOURCE-package.json",
+      "sha256": "751c25df22dca3b6864fc255df30427c82410b9b7e8ed2b609c48547484a5ee4",
+      "bytes": 903
+    },
+    {
+      "path": "third_party/muratcankoylan-context/context-compression/SOURCE.md",
+      "sha256": "ab4fd1e1046db339d83ead5089d4cb9d9c487232945d4ff6be90e08a03f6cfea",
+      "bytes": 18507
+    },
+    {
+      "path": "third_party/muratcankoylan-context/LICENSE",
+      "sha256": "65bc33b0759a48b980962833b12bcb820404da9f5256bff39c00e89471bcf209",
+      "bytes": 1103
+    },
+    {
+      "path": "third_party/obra-superpowers/dispatching-parallel-agents/SOURCE.md",
+      "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
+      "bytes": 6078
+    },
+    {
+      "path": "third_party/obra-superpowers/LICENSE",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "bytes": 1070
+    },
+    {
+      "path": "third_party/obra-superpowers/verification-before-completion/SOURCE.md",
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "bytes": 3646
+    }
+  ]
+}

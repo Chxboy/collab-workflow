@@ -1,0 +1,74 @@
+[
+  {
+    "repo": "obra/superpowers",
+    "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE",
+    "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+    "bundled": "third_party/obra-superpowers/LICENSE"
+  },
+  {
+    "repo": "obra/superpowers",
+    "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "skills/verification-before-completion/SKILL.md",
+    "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md",
+    "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+    "bundled": "third_party/obra-superpowers/verification-before-completion/SOURCE.md"
+  },
+  {
+    "repo": "obra/superpowers",
+    "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "skills/dispatching-parallel-agents/SKILL.md",
+    "url": "https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md",
+    "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
+    "bundled": "third_party/obra-superpowers/dispatching-parallel-agents/SOURCE.md"
+  },
+  {
+    "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+    "commit": "9ff0c99108b36d3b886defd825d8ac1f47dba374",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/muratcankoylan/Agent-Skills-for-Context-Engineering/9ff0c99108b36d3b886defd825d8ac1f47dba374/LICENSE",
+    "sha256": "65bc33b0759a48b980962833b12bcb820404da9f5256bff39c00e89471bcf209",
+    "bundled": "third_party/muratcankoylan-context/LICENSE"
+  },
+  {
+    "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+    "commit": "9ff0c99108b36d3b886defd825d8ac1f47dba374",
+    "path": "skills/context-compression/SKILL.md",
+    "url": "https://raw.githubusercontent.com/muratcankoylan/Agent-Skills-for-Context-Engineering/9ff0c99108b36d3b886defd825d8ac1f47dba374/skills/context-compression/SKILL.md",
+    "sha256": "ab4fd1e1046db339d83ead5089d4cb9d9c487232945d4ff6be90e08a03f6cfea",
+    "bundled": "third_party/muratcankoylan-context/context-compression/SOURCE.md"
+  },
+  {
+    "repo": "gtbwpkwjnb-alt/learn-skill",
+    "commit": "b1c7007f02c32c18bf83c4ea6df8a62aab2b5953",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/gtbwpkwjnb-alt/learn-skill/b1c7007f02c32c18bf83c4ea6df8a62aab2b5953/package.json",
+    "sha256": "751c25df22dca3b6864fc255df30427c82410b9b7e8ed2b609c48547484a5ee4",
+    "bundled": "third_party/learn-skill/SOURCE-package.json"
+  },
+  {
+    "repo": "gtbwpkwjnb-alt/learn-skill",
+    "commit": "b1c7007f02c32c18bf83c4ea6df8a62aab2b5953",
+    "path": "cordis.patch.yml",
+    "url": "https://raw.githubusercontent.com/gtbwpkwjnb-alt/learn-skill/b1c7007f02c32c18bf83c4ea6df8a62aab2b5953/cordis.patch.yml",
+    "sha256": "61d917cc759f08e313c8940f240345a7330604bcbcb962aa26c53b891d224e11",
+    "bundled": "third_party/learn-skill/SOURCE-cordis.patch.yml"
+  },
+  {
+    "repo": "gtbwpkwjnb-alt/learn-skill",
+    "commit": "b1c7007f02c32c18bf83c4ea6df8a62aab2b5953",
+    "path": "index.js",
+    "url": "https://raw.githubusercontent.com/gtbwpkwjnb-alt/learn-skill/b1c7007f02c32c18bf83c4ea6df8a62aab2b5953/index.js",
+    "sha256": "f5b5f3a7807731aaafdb4be85782731a06ce70ba13da8cf00d8c4d6807ff8ed9",
+    "bundled": "third_party/learn-skill/SOURCE-index.js"
+  },
+  {
+    "repo": "gtbwpkwjnb-alt/learn-skill",
+    "commit": "b1c7007f02c32c18bf83c4ea6df8a62aab2b5953",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/gtbwpkwjnb-alt/learn-skill/b1c7007f02c32c18bf83c4ea6df8a62aab2b5953/LICENSE",
+    "sha256": "fea4bcfd78494fecb24e6579b6006caa3fd705c74ee789434ccbd26d17a29e68",
+    "bundled": "third_party/learn-skill/LICENSE"
+  }
+]

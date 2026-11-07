@@ -1,0 +1,4 @@
+{
+  "name": "collab-workflow-local",
+  "plugins": [{"name":"collab-workflow","source":"./plugins/collab-workflow","version":"0.3.1"}]
+}

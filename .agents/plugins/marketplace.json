@@ -1,0 +1,5 @@
+{
+  "name": "collab-workflow-local",
+  "interface": {"displayName":"协作框架"},
+  "plugins": [{"name":"collab-workflow","source":{"source":"local","path":"./plugins/collab-workflow"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]
+}

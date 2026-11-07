@@ -1,0 +1,123 @@
+{
+  "plugin_version": "0.2.0",
+  "protocol_version": "0.1.0",
+  "schema_version": 2,
+  "managed_files": [
+    {
+      "path": ".collab/resources/framework/protocol/CORE.md",
+      "sha256": "cdc3ef05850b124ceeb78363c3e3c447c2852b02615db90c816e90c071970b41"
+    },
+    {
+      "path": ".collab/resources/framework/protocol/ROLES.md",
+      "sha256": "a491e8af696574c6da2f4eb253cbbbaeb3c7fcdcde37412a89e61c163d11b425"
+    },
+    {
+      "path": ".collab/resources/framework/protocol/TEMPLATES.md",
+      "sha256": "bc21c1c1107268fcea7dbe4241913d8db406eb38e8f89b980526ccf9d1afe53f"
+    },
+    {
+      "path": ".collab/resources/framework/protocol/manifest.json",
+      "sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd"
+    },
+    {
+      "path": ".collab/resources/framework/project/CONFIG.md",
+      "sha256": "c5ac22df01df53809daf2cfee952c52acfcf17a671023053f3627c8a957a4812"
+    },
+    {
+      "path": ".collab/resources/framework/project/TESTING.md",
+      "sha256": "56f80718274f16c09e50d5da3965be086384a098c133cc12a294036a7a9ee3df"
+    },
+    {
+      "path": ".collab/resources/framework/project/project.schema.json",
+      "sha256": "85a91a63cc95da293d7766505fc687c8391c5b618a1f9ba1b3d893c825c34083"
+    },
+    {
+      "path": ".collab/resources/framework/project/host-policy.schema.json",
+      "sha256": "087267e54ca48f140bc65bbdd8227474f1dc18eb705082dd2468cb4be9946f97"
+    },
+    {
+      "path": ".collab/resources/framework/project/host-local.schema.json",
+      "sha256": "d4517ac09d34d4a4baff3bac3604ce890ec0a42ec76235330f0b7743c8855aae"
+    },
+    {
+      "path": ".collab/resources/framework/project/examples/code-project.json",
+      "sha256": "57052be16cc06bd39980d92949a0d3f428179082fdc742648e9b7645ae5ff475"
+    },
+    {
+      "path": ".collab/resources/framework/project/examples/document-project.json",
+      "sha256": "2e474e746807d62031ece21f6d18bb1bbd72019be991ca4d296edfafc3ece255"
+    },
+    {
+      "path": ".collab/resources/framework/project/examples/host-policy.json",
+      "sha256": "396a0794432d76c35d319afc83387af47fad0eaf5ccdb2559260e91c652c9e68"
+    },
+    {
+      "path": ".collab/resources/framework/project/examples/host-local.json",
+      "sha256": "927e107e2098f1fb7e9bf3dd227ab3a604096951c4be240fe3f9c9cf64987ebb"
+    },
+    {
+      "path": ".collab/resources/framework/hosts/CONTRACT.md",
+      "sha256": "21945828245b0708d7ccb03de609267e260a5ae9351f11cd863e51137fead921"
+    },
+    {
+      "path": ".collab/resources/framework/tools/config.mjs",
+      "sha256": "e462758e11b47ab674e8c62be06ca8d16f2c7343712b39741878fce1cf13258f"
+    },
+    {
+      "path": ".collab/resources/runtime/team-cli/src/team.js",
+      "sha256": "9ce8621089448a3523ceec3181bff2d0dbb23fac5743e92a3e94b525a732bc8a"
+    },
+    {
+      "path": ".collab/resources/runtime/team-cli/src/tools.js",
+      "sha256": "43f34839b2d77143bb66e1fbe4be33412bbe6c1f6481393a060ddc9580cf420e"
+    },
+    {
+      "path": ".collab/resources/runtime/team-cli/src/store.js",
+      "sha256": "f6df5c6f78682c9d707379bde5d7a53193158ae417664c25e81f99d621f98b9f"
+    },
+    {
+      "path": ".collab/resources/runtime/team-cli/src/state.js",
+      "sha256": "71dc529a5db84e4219adb59c84efa649268aa5d79c41e62d4ff5d823f2ad807a"
+    },
+    {
+      "path": ".collab/resources/runtime/team-cli/src/constants.js",
+      "sha256": "3fc841c88f1d2e8719c7356b21ce9b99cab437cf8dc9c594583d3073b647d948"
+    },
+    {
+      "path": ".collab/resources/runtime/team-cli/src/collab.js",
+      "sha256": "2f8f6b688de1aa9c7f6f8d7ff18e1aba35d8cc3009bdc7ba6af54e1c5240a6b6"
+    },
+    {
+      "path": ".collab/resources/runtime/team-cli/package.json",
+      "sha256": "0a7340c6e46faedb60b471ef975cfcfa806506b154b17ef1b8f2eae364eea123"
+    },
+    {
+      "path": ".collab/protocol/releases/0.1.0/CORE.md",
+      "sha256": "cdc3ef05850b124ceeb78363c3e3c447c2852b02615db90c816e90c071970b41"
+    },
+    {
+      "path": ".collab/protocol/releases/0.1.0/ROLES.md",
+      "sha256": "a491e8af696574c6da2f4eb253cbbbaeb3c7fcdcde37412a89e61c163d11b425"
+    },
+    {
+      "path": ".collab/protocol/releases/0.1.0/TEMPLATES.md",
+      "sha256": "bc21c1c1107268fcea7dbe4241913d8db406eb38e8f89b980526ccf9d1afe53f"
+    },
+    {
+      "path": ".collab/protocol/releases/0.1.0/manifest.json",
+      "sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd"
+    },
+    {
+      "path": ".collab/payload.lock.json",
+      "sha256": "44d0dcd0f1b34d17fc43585ae97f5327eea4cd102eb3de1277433869072bb56a"
+    },
+    {
+      "path": ".collab/scripts/check-project.mjs",
+      "sha256": "79d8ca7bdad23be9a1e79b9fee183c64ed432cb9317ca6c68f84a195f07801d5"
+    },
+    {
+      "path": ".collab/scripts/ledger-read.mjs",
+      "sha256": "3573399e0edf69fd35e0b9c46719eb66a5918d77b00be24ca29d67912c07e369"
+    }
+  ]
+}
