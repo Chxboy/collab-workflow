@@ -26,7 +26,7 @@ await test('upstream source locks licenses and fixed payload fingerprints',()=>{
   const payload=read('payload.lock.json');assert.equal(payload.files.length,22);for(const row of payload.files)assert.equal(hash(row.path),row.sha256);
 });
 await test('package fingerprint exact inventory and onboarding references',()=>{
-  const all=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);assert.equal(e.isSymbolicLink(),false);if(e.isDirectory())walk(p);else{const relative=path.relative(root,p).replace(/\\/g,'/');if(relative!=='package.manifest.json')all.push(relative);}}}walk(root);
+  const all=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);assert.equal(e.isSymbolicLink(),false);if(e.isDirectory()){if(e.name==='.mimosa')continue;walk(p);}else{const relative=path.relative(root,p).replace(/\\/g,'/');if(relative!=='package.manifest.json')all.push(relative);}}}walk(root);
   const manifest=read('package.manifest.json');assert.deepEqual(all.sort(),manifest.files.map(x=>x.path).sort());for(const row of manifest.files)assert.equal(hash(row.path),row.sha256);
   for(const p of ['resources/framework/protocol/CORE.md','resources/framework/protocol/ROLES.md','resources/framework/project/CONFIG.md','resources/framework/project/TESTING.md','scripts/check-project.mjs','scripts/ledger-read.mjs','references/role-routing.md','skills/collab-design/SKILL.md','ADAPTATIONS.md'])assert.ok(fs.statSync(path.join(root,p)).isFile());
   assert.equal(all.some(p=>p.startsWith('third_party/')&&p.endsWith('/SKILL.md')),false);

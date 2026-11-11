@@ -4,16 +4,6 @@
   "state": "candidate",
   "files": [
     {
-      "path": ".mimosa/hook-state/sess_84bbd420-961f-49db-9016-1e796ae3c6ea.json",
-      "sha256": "571a812bf0dd379d207e2e637455325cdc417adbd1716240a6b5f97fd31b15d1",
-      "bytes": 218
-    },
-    {
-      "path": ".mimosa/hook-status/sess_84bbd420-961f-49db-9016-1e796ae3c6ea-8e0891c89c.json",
-      "sha256": "264c46c3c4a547f65c388fb26b0e22a74f3fc58e2f16f8c947b23b613d1415bc",
-      "bytes": 445
-    },
-    {
       "path": ".zcode-plugin/plugin.json",
       "sha256": "200f21f8c30f1fcd18c3ed18109bcae7c2e48242041e67ed0cadbb86c17e7a39",
       "bytes": 132
@@ -104,14 +94,9 @@
       "bytes": 4487
     },
     {
-      "path": "references/queue-rules.md",
-      "sha256": "c0ed9a860b69810240b2c2d659884c918c23ab8bb2d4eb3d0226cfada26038d0",
-      "bytes": 4739
-    },
-    {
       "path": "references/role-routing.md",
-      "sha256": "9c1e2d9767e1b235737016b28333755e9da0ac4a4e51def742e6f21b8033c154",
-      "bytes": 2476
+      "sha256": "1d166239c4a1986f1b93be87a809bce3878a58e72815cfd570f2cd4b3f9c8bbe",
+      "bytes": 2079
     },
     {
       "path": "resources/framework/hosts/CONTRACT.md",
@@ -225,13 +210,13 @@
     },
     {
       "path": "scripts/build-package.mjs",
-      "sha256": "8c92e713c13efdd94ebf29de6aebf9c57dc378362f858263876872d73cf2c42b",
-      "bytes": 2762
+      "sha256": "8b359d39b6f1016658787fa098ebf856bc25689e8101f0bf975b8439e18506bb",
+      "bytes": 2795
     },
     {
       "path": "scripts/check-package.mjs",
-      "sha256": "78f89734c6596ce7e40a5763e4e9d59f354d1772ebea5c7a7faef4c8158fad8d",
-      "bytes": 5676
+      "sha256": "9c1b85c5479e99f90ceb6fe4d5cc7ffcba07e69404a28ea8f54c1c2e5f9bf474",
+      "bytes": 5709
     },
     {
       "path": "scripts/check-project.mjs",
@@ -255,13 +240,13 @@
     },
     {
       "path": "skills/collab-completion-check/SKILL.md",
-      "sha256": "61c7daff197025ed1cb0072f7f61fdbf223daa13037fd6a9503ee91d2a7e4a5f",
-      "bytes": 1326
+      "sha256": "f2b8e2b80c0cafbca5f8722ed2a0eaeb7c5e5dd14c5e4fda35571da5955788da",
+      "bytes": 1046
     },
     {
       "path": "skills/collab-context-handoff/SKILL.md",
-      "sha256": "3d4c88d9dc5ef0ae53eb4fb6cbd1101e2b5e268426c305ba8ec65e90e3cf7407",
-      "bytes": 1692
+      "sha256": "e1d4fedf023b4b584ec7137ca2bc62f3c8a53542ac77f6e3a740fa26a80ddc50",
+      "bytes": 1381
     },
     {
       "path": "skills/collab-design/SKILL.md",
@@ -270,8 +255,8 @@
     },
     {
       "path": "skills/collab-onboard/SKILL.md",
-      "sha256": "1842c20109ea1e1a9bd8e60161db45c4a1b652711e6661a3a175885983ec8869",
-      "bytes": 7615
+      "sha256": "a2e68d7f49b08ecd97045ca2c62c80b5683695ce8ccd707bd902b8dcb8ad1e95",
+      "bytes": 6755
     },
     {
       "path": "skills/collab-parallel-work/SKILL.md",
@@ -287,11 +272,6 @@
       "path": "sources.lock.json",
       "sha256": "a8a45533d20176d34978a39f7f65abe09c18bba353d3150f00e732ef89f56fc9",
       "bytes": 3920
-    },
-    {
-      "path": "templates/queue.md",
-      "sha256": "ac260d9ee6d7aa4baeaa971bff1256dcb6fe1fcd56800ce95b51f83c71efa14a",
-      "bytes": 746
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",

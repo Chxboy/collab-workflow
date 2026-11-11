@@ -1,5 +1,13 @@
 # 变更记录
 
+## 0.3.2 — 2026-11-11（公开试用版）
+- `check-project.mjs` 新增 `ledgerBinding`：`TEAM_COLLAB_DATA_DIR`／`TEAM_COLLAB_WORKSPACE` 与 project.json 声明不一致即报错，`_default` 游离账本进入 warnings。属 `.collab/scripts` 可升级面，旧项目升级即生效。
+- 新增 `references/filled-heavy-card.md`：一张重卡 dispatch→receipt→verify→gate 的填好样例，含一次 HOLD 返修与常见错法对照；包级文档，不进项目 payload。
+- 构建器按现势字节重算全部托管文件哈希（旧实现只重算 scripts，载荷变动时会产出过期哈希）。
+- 新增 `compat/0.3.1.json`，支持从 0.3.1 显式升级；协议 0.1.0／schema2／22 件 payload 与运行时字节不变。
+- 已知限制：notes 容量截断仍不分类别，修复需改 payload，而升级通道只替换脚本与安装记录，留待载荷升级通道设计。
+- 新增 `tests/regressions.test.mjs`；旧版夹具补 resources 快照；三宿主原生加载仍未复验。
+
 ## 0.3.1 — 2026-11-07（公开试用版）
 - 添加自有内容 0BSD 许可与 Chxboy 署名；保留第三方 MIT 声明。
 - 支持从可信 0.1.0、0.2.0、0.3.0 项目显式升级，并恢复到对应来源版本。
