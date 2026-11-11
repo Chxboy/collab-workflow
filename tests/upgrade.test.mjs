@@ -35,14 +35,14 @@ await test('rollback interruption direction and linked path refusal',()=>{const 
  const q=fixture('links'),original=path.join(q,'.collab/scripts'),moved=path.join(out,'outside-link-target');fs.renameSync(original,moved);fs.symlinkSync(moved,original,process.platform==='win32'?'junction':'dir');assert.throws(()=>inspect(q),/linked/i);});
 await test('0.2 upgrade rollback and repeat restore exact adopted files',()=>{
  const p=adopt(fixture('previous-version'),previous),before=kept(p),managed=['check-project.mjs','ledger-read.mjs'].map(n=>['.collab/scripts/'+n,sha(path.join(p,'.collab/scripts',n))]);managed.push(['.collab/installation.json',sha(path.join(p,'.collab/installation.json'))]);
- const initial=snapshot(p),plan=inspect(p);assert.equal(plan.from,'0.2.0');assert.equal(plan.to,'0.3.1');assert.equal(plan.changes[2].before,managed[2][1]);assert.equal(snapshot(p),initial);
- const a=apply(p,plan);assert.equal(a.version,'0.3.1');assert.deepEqual(kept(p),before);assert.equal(apply(p,plan).transaction,a.transaction);
+ const initial=snapshot(p),plan=inspect(p);assert.equal(plan.from,'0.2.0');assert.equal(plan.to,'0.3.2');assert.equal(plan.changes[2].before,managed[2][1]);assert.equal(snapshot(p),initial);
+ const a=apply(p,plan);assert.equal(a.version,'0.3.2');assert.deepEqual(kept(p),before);assert.equal(apply(p,plan).transaction,a.transaction);
  const back=rollback(p,a.transaction);assert.equal(back.version,'0.2.0');for(const [rel,h]of managed)assert.equal(sha(path.join(p,rel)),h);assert.deepEqual(kept(p),before);assert.equal(inspect(p).from,'0.2.0');assert.equal(rollback(p,a.transaction).status,'ALREADY_ROLLED_BACK');
  assert.notEqual(apply(p,inspect(p)).transaction,a.transaction);
 });
 await test('0.2 partial apply and rollback use original installation preimage',()=>{
  const p=adopt(fixture('previous-interruption'),previous),a=apply(p,inspect(p)),tx=path.join(p,'.collab/artifacts/upgrades',a.transaction),record=read(path.join(tx,'transaction.json'));
- for(const i of [0,2])fs.copyFileSync(path.join(tx,'before/'+i),path.join(p,record.plan.changes[i].path));record.status='applying';write(path.join(tx,'transaction.json'),record);assert.equal(resume(p,a.transaction).version,'0.3.1');
+ for(const i of [0,2])fs.copyFileSync(path.join(tx,'before/'+i),path.join(p,record.plan.changes[i].path));record.status='applying';write(path.join(tx,'transaction.json'),record);assert.equal(resume(p,a.transaction).version,'0.3.2');
  const applied=read(path.join(tx,'transaction.json'));applied.status='rolling_back';write(path.join(tx,'transaction.json'),applied);fs.copyFileSync(path.join(tx,'before/2'),path.join(p,'.collab/installation.json'));const before=snapshot(p);assert.throws(()=>resume(p,a.transaction),/ROLLBACK_IN_PROGRESS/);assert.equal(snapshot(p),before);assert.equal(rollback(p,a.transaction).version,'0.2.0');assert.equal(inspect(p).from,'0.2.0');
 });
 await test('0.2 modified self-reported installation cannot impersonate trusted release',()=>{
@@ -57,6 +57,6 @@ await test('fresh current empty-ledger fixtures accept all three host configurat
 });
 await test('0.3.0 upgrade and rollback preserve original managed files and custom data',()=>{
  const p=adopt(fixture('from-030'),version030),before=kept(p),oldMarker=sha(path.join(p,'.collab/installation.json')),oldChecker=sha(path.join(p,'.collab/scripts/check-project.mjs'));
- const plan=inspect(p);assert.equal(plan.from,'0.3.0');assert.equal(plan.to,'0.3.1');const a=apply(p,plan);assert.equal(a.version,'0.3.1');assert.deepEqual(kept(p),before);assert.equal(inspect(p).status,'UP_TO_DATE');assert.equal(rollback(p,a.transaction).version,'0.3.0');assert.equal(sha(path.join(p,'.collab/installation.json')),oldMarker);assert.equal(sha(path.join(p,'.collab/scripts/check-project.mjs')),oldChecker);assert.deepEqual(kept(p),before);
+ const plan=inspect(p);assert.equal(plan.from,'0.3.0');assert.equal(plan.to,'0.3.2');const a=apply(p,plan);assert.equal(a.version,'0.3.2');assert.deepEqual(kept(p),before);assert.equal(inspect(p).status,'UP_TO_DATE');assert.equal(rollback(p,a.transaction).version,'0.3.0');assert.equal(sha(path.join(p,'.collab/installation.json')),oldMarker);assert.equal(sha(path.join(p,'.collab/scripts/check-project.mjs')),oldChecker);assert.deepEqual(kept(p),before);
 });
 const passed=cases.filter(x=>x.pass).length,result={status:passed===cases.length?'PASS_SCOPED':'FAIL',passed,total:cases.length,scope:'isolated file operations and synthetic host configurations; no native host loading or model initialization',cases,output:out};write(path.join(out,'results.json'),result);console.log(JSON.stringify(result,null,2));process.exitCode=passed===cases.length?0:1;

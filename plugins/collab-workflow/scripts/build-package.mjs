@@ -8,7 +8,20 @@ if(process.argv.length>2)throw Error('No external maintenance-root argument: pac
 const version=read('package.json').version;
 if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('Invalid release version');
 for(const name of ['plugin.json','.zcode-plugin/plugin.json']){const m=read(name);m.version=version;save(name,m);}
-const files=read('compat/0.1.0.json').files.map(r=>({...r,sha256:r.path.startsWith('.collab/scripts/')?sha(path.join(root,r.path.slice(8))):r.sha256}));
+// 托管文件清单＝0.1.0 基线清单 ∪ payload.lock 新增件；每件哈希按本包现势字节重算。
+// （旧实现只重算 .collab/scripts/*，resources 沿用 0.1.0 哈希；一旦载荷有改动，
+//  installation.template 会带着过期哈希，项目侧 check-project 的托管件校验必然失败。）
+const srcOf=p=>{
+  if(p.startsWith('.collab/resources/'))return p.slice(8);
+  if(p.startsWith('.collab/protocol/releases/0.1.0/'))return 'resources/framework/protocol/'+p.split('/').pop();
+  if(p.startsWith('.collab/scripts/'))return p.slice(8);
+  if(p==='.collab/payload.lock.json')return 'payload.lock.json';
+  throw Error('UNMAPPED_MANAGED_PATH '+p);
+};
+const baseline=read('compat/0.1.0.json').files.map(r=>r.path);
+const known=new Set(baseline);
+for(const row of read('payload.lock.json').files)if(!known.has('.collab/'+row.path)){known.add('.collab/'+row.path);baseline.push('.collab/'+row.path);}
+const files=baseline.map(p=>({path:p,sha256:sha(path.join(root,srcOf(p)))}));
 const installation={plugin_version:version,protocol_version:'0.1.0',schema_version:2,managed_files:files};
 save('project-release.json',{plugin_version:version,files,installation});save('installation.template.json',installation);
 const inventory=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isSymbolicLink())throw Error('Linked package');if(e.isDirectory())walk(p);else{const rel=path.relative(root,p).replace(/\\/g,'/');if(rel!=='package.manifest.json')inventory.push({path:rel,sha256:sha(p),bytes:fs.statSync(p).size});}}}

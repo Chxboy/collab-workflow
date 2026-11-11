@@ -1,0 +1,9 @@
+# 宿主适配合同
+DSH、Codex、ZCode平等实现同一接口；入口只负责装载协议与项目配置，不复制条文或建立账本。
+policy是便携许可：allowed、route_priority和manual_fallback。local是机器事实与绑定：host_id/version、machine_id/session_id/binding_id/bound_project_id、tools、capabilities、endpoints。
+能力availability为unknown/available/unavailable；available必须有验证证据和有效checked_at时点，但配置声明不等于本包已经探测。端点type为subagent/session/tool，实际地址在本机绑定。
+端点授权限当前task_id、project_id，记录basis与allowed。机器身份、宿主存在、旧授权和能力均不能替代本次授权。
+计划器只有当前machine_id/session_id/binding_id/project与local一致、host被允许、对应能力available带证据、端点有地址并获本任务授权时才选自动路径。
+未满足时执行路径为single-session；已触发复验按policy回退manual或unavailable。未收到复验证据按协议保持待验。输出始终 execution_performed=false、gate_review_enforced=false。
+route_priority同时是允许的自动路径集合与优先级；省略subagent即不选择子代理执行。未列出的路径不会自动启用。
+local.tools是{id,executable}数组；id与项目验收命令的executable关联，具体绝对路径只放本机绑定，示例为null。搬迁应更新binding_id，重新发现工具与能力并取得本任务授权。身份字段是调用方提供的匹配条件，不是安全认证。

@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "host_id": "codex",
+  "host_version": null,
+  "machine_id": null,
+  "session_id": null,
+  "binding_id": null,
+  "bound_project_id": null,
+  "tools": [
+    {
+      "id": "node",
+      "executable": null
+    }
+  ],
+  "capabilities": [
+    {
+      "type": "subagent",
+      "availability": "unknown",
+      "evidence": null,
+      "checked_at": null
+    },
+    {
+      "type": "session",
+      "availability": "unknown",
+      "evidence": null,
+      "checked_at": null
+    },
+    {
+      "type": "tool",
+      "availability": "unknown",
+      "evidence": null,
+      "checked_at": null
+    }
+  ],
+  "endpoints": []
+}
