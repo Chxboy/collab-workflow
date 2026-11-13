@@ -6,7 +6,7 @@ description: 用户在现有项目主动请求检查、升级或回退协作框�
 
 宿主安装新插件不会触发项目升级。先确认用户明确指定的项目根和请求：只检查、升级、恢复中断或回退。读取项目AGENTS、.collab/README.md、project.json和handoff，遵守当前任务授权；本skill不授予业务写权限，不写个人记忆。
 
-本skill包根是自身目录上两级。使用包内 scripts/upgrade.mjs，Node须解析为单个可执行路径。当前支持已知0.1.0、0.2.0、0.3.0或0.3.1到0.3.2、schema2、协议0.1.0；协议/配置/账本不迁移。版本未知或本地改动冲突时保留现场，解释具体差异，不覆盖。
+本skill包根是自身目录上两级。使用包内 scripts/upgrade.mjs，Node须解析为单个可执行路径。当前支持**相邻版本**升级（0.1.0→0.2.0→0.3.0→0.3.1→0.3.2→0.3.3，逐版，跨版会被 STEP_REQUIRED 拒绝）、schema2、协议0.1.0。可自动替换的范围：`.collab/scripts/*` 与 `.collab/resources/runtime/**`；协议正文、schema/CONFIG 与示例不自动替换（计划中单列 `protocol_changes` 供人工判断）。协议/配置/账本不迁移。版本未知或本地改动冲突时保留现场，解释具体差异，不覆盖。
 
 ## 检查
 运行 `node "<包根>/scripts/upgrade.mjs" inspect "<项目绝对路径>"`。此命令纯只读，stdout含版本、包指纹和逐文件计划。若返回UP_TO_DATE直接停止，不保存计划、不调用apply；仅请求检查时把结果告诉用户并停止，不写计划或备份到项目。

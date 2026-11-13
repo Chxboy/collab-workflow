@@ -1,5 +1,12 @@
 # 变更记录
 
+## 0.3.3 — 2026-11-13（公开试用版）
+- 载荷升级通道：升级可替换 `.collab/resources/runtime/**` 与 `.collab/payload.lock.json`；协议正文（`framework/protocol/**`、`protocol/releases/**`）、schema/CONFIG/示例不自动替换，差异在计划 `protocol_changes` 单列。
+- 逐版升级：仅允许相邻版本（如 0.3.2→0.3.3），跨版返回 `STEP_REQUIRED`；`compat/` 改为目录动态加载并补 `0.3.1`／`0.3.2` 定义（含 installation）。
+- 新增 `references/mainline.md`（协议补充 2：主线位置约定）与 `docs/DESIGN_PAYLOAD_UPGRADE.md`（设计卡）。
+- 测试：升级套件重写（0.3.2→0.3.3 正路径、逐版拒绝、模拟 0.3.4 验证载荷替换与回滚、协议文件不变）；回归套件补白名单单元断言。
+- 已知限制：notes 容量截断的分类别保护仍未修（本版只建通道，后续版本经该通道交付）。
+
 ## 0.3.2 — 2026-11-11（公开试用版）
 - `check-project.mjs` 新增 `ledgerBinding`：`TEAM_COLLAB_DATA_DIR`／`TEAM_COLLAB_WORKSPACE` 与 project.json 声明不一致即报错，`_default` 游离账本进入 warnings。属 `.collab/scripts` 可升级面，旧项目升级即生效。
 - 新增 `references/filled-heavy-card.md`：一张重卡 dispatch→receipt→verify→gate 的填好样例，含一次 HOLD 返修与常见错法对照；包级文档，不进项目 payload。

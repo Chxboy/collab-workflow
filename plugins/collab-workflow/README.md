@@ -1,6 +1,10 @@
-# 协作框架技能插件 0.3.2
+# 协作框架技能插件 0.3.3
 本版纳入设计路由与通用设计方法；旧发行快照保持原样。接入、委托设计与交接时按 [项目角色路由](references/role-routing.md) 选择项目实际采用的规则。
 入口：启用插件后说“在当前项目初始化协作框架”，或调用 collab-onboard。宿主模型读取项目，再用原生文件工具建立 .collab；插件加载本身不会写项目。
+0.3.3 相对 0.3.2 的变化（协议仍为 0.1.0、配置 schema 仍为 2）：
+- **载荷升级通道**：升级可替换 `.collab/resources/runtime/**`（与既有的两份托管脚本），协议正文（`framework/protocol/**`、`protocol/releases/**`）、schema/CONFIG 与示例**不自动替换**；计划中另列 `protocol_changes` 供人工判断。设计见 `docs/DESIGN_PAYLOAD_UPGRADE.md`。
+- **逐版升级**：只允许相邻版本升级（如 0.3.2→0.3.3）；跨版会以 `STEP_REQUIRED` 拒绝并给出应先到达的版本。
+- 新增 `references/mainline.md`（协议补充 2：主线位置约定）。
 0.3.2 相对 0.3.1 的变化（协议仍为 0.1.0、配置 schema 仍为 2、22 件 resources 与运行时字节保持不变）：
 - 账本绑定检查：check-project 新增导出 ledgerBinding 与返回字段 ledger_binding——环境变量与 project.json 声明不一致即报错，并提示游离的 _default 账本（防第二账本）。这是 .collab/scripts 可升级面，旧项目升级即生效。
 - 新增 references/filled-heavy-card.md：一张重卡 dispatch→receipt→verify→gate 的填好样例，含一次 HOLD 返修全过程与常见错法对照。属包级文档，不进入项目 payload。
@@ -13,6 +17,6 @@
 包检查：node scripts/check-package.mjs；项目检查：node scripts/check-project.mjs ABSOLUTE_PROJECT_ROOT --initial。
 固定payload在resources/，源码来源在payload.lock.json；包完整性在package.manifest.json。上游未改原件位于third_party，文件名SOURCE.md避免额外skill发现。
 
-已有项目升级请主动调用 collab-upgrade。先执行 `node scripts/upgrade.mjs inspect ABSOLUTE_PROJECT_ROOT`，只读输出绑定项目与包指纹的计划。用户明确升级请求即允许无冲突地保存计划并 apply；仅检查请求停在输出，新增授权冲突才询问。支持可信 0.1.0、0.2.0、0.3.0 或 0.3.1 到 0.3.2：核对两份托管脚本，更新 checker 和 installation.json，ledger-read 字节保持；配置、账本、项目业务文件保留。恢复用 `resume PROJECT --transaction ID`，回退用 `rollback PROJECT --transaction ID`，恢复到实际来源版本；备份与隔离件保留在项目 `.collab/artifacts/upgrades/`。旧事务由原包处理。升级会调用包内可信检查器，不启动孙子进程；旧 ledger-read.mjs 的 DSH 限权行为沿袭。
+已有项目升级请主动调用 collab-upgrade。先执行 `node scripts/upgrade.mjs inspect ABSOLUTE_PROJECT_ROOT`，只读输出绑定项目与包指纹的计划。用户明确升级请求即允许无冲突地保存计划并 apply；仅检查请求停在输出，新增授权冲突才询问。**只支持相邻版本逐版升级**（0.1.0→0.2.0→0.3.0→0.3.1→0.3.2→0.3.3），跨版返回 `STEP_REQUIRED` 并提示应先到达的版本。可自动替换：两份托管脚本、`.collab/resources/runtime/**`、`.collab/payload.lock.json` 与 `installation.json`；协议正文、schema/CONFIG 与示例不自动替换（计划里单列 `protocol_changes`）。配置、账本、项目业务文件保留。恢复用 `resume PROJECT --transaction ID`，回退用 `rollback PROJECT --transaction ID`，恢复到实际来源版本；备份与隔离件保留在项目 `.collab/artifacts/upgrades/`。旧事务由原包处理。升级会调用包内可信检查器，不启动孙子进程；旧 ledger-read.mjs 的 DSH 限权行为沿袭。
 
 新接入由宿主模型复制 installation.template.json 到 .collab/installation.json。该记录和项目实际文件一起核验；同版仍检查托管字节。构建命令 `node scripts/build-package.mjs` 只重建本包元数据，无需历史测试目录。0.3.2 的三宿主实机发现与加载尚未验证，0.1.0 历史范围见 HOSTS.md。

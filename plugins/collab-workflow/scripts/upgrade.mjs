@@ -25,9 +25,25 @@ function packageInfo(){
 }
 function definitions(){
  const current=json(path.join(pkg,'project-release.json'));
- return {current,versions:{'0.1.0':json(path.join(pkg,'compat/0.1.0.json')),'0.2.0':json(path.join(pkg,'compat/0.2.0.json')),'0.3.0':json(path.join(pkg,'compat/0.3.0.json')),[current.plugin_version]:current}};
+ const versions={};
+ for(const file of fs.readdirSync(path.join(pkg,'compat'))){if(!file.endsWith('.json'))continue;const rel=json(path.join(pkg,'compat',file));versions[rel.plugin_version]=rel;}
+ versions[current.plugin_version]=current;
+ return {current,versions};
 }
 function definition(version){const value=definitions().versions[version];if(!Object.hasOwn(definitions().versions,version))throw Error('UNKNOWN_VERSION');return value;}
+// —— 载荷升级白名单（2026-11-13 用户裁定）——
+// 只允许自动替换 runtime 可执行件与托管脚本；协议正文、schema/CONFIG 与示例不进自动替换。
+const SCRIPT_ROWS=['.collab/scripts/check-project.mjs','.collab/scripts/ledger-read.mjs'];
+const PAYLOAD_PREFIX='.collab/resources/runtime/';
+const INSTALL_ROW='.collab/installation.json';
+const PAYLOAD_LOCK='.collab/payload.lock.json';
+const sourceOf=p=>p.startsWith('.collab/scripts/')?'scripts/'+p.slice('.collab/scripts/'.length):p.startsWith('.collab/resources/')?p.slice('.collab/'.length):p===PAYLOAD_LOCK?'payload.lock.json':null;
+const upgradable=p=>SCRIPT_ROWS.includes(p)||p.startsWith(PAYLOAD_PREFIX)||p===PAYLOAD_LOCK;
+const protocolLike=p=>p.startsWith('.collab/resources/framework/')||p.startsWith('.collab/protocol/');
+// 对外暴露的范围判定（供测试与文档核对）：安装记录可替换；协议正文/账本/业务文件不可。
+export const upgradeScope=p=>p===INSTALL_ROW||upgradable(p);
+const versionChain=()=>Object.keys(definitions().versions).sort((a,b)=>{const pa=a.split('.').map(Number),pb=b.split('.').map(Number);for(let i=0;i<3;i++){if(pa[i]!==pb[i])return pa[i]-pb[i];}return 0;});
+const previousOf=version=>{const chain=versionChain(),i=chain.indexOf(version);return i>0?chain[i-1]:null;};
 const installationHash=release=>release.installation?digest(bytes(release.installation)):null;
 function validateFiles(root,rows){for(const r of rows)if(hash(at(root,r.path))!==r.sha256)throw Error('LOCAL_CONFLICT '+r.path);}
 function state(root){
@@ -51,23 +67,31 @@ function protectedState(root){
 export function inspect(root){
  const info=packageInfo(),from=state(root),{current}=definitions();
  if(from===info.version)return {status:'UP_TO_DATE',project:path.resolve(root),version:from};
- const changes=['check-project.mjs','ledger-read.mjs'].map(n=>({path:'.collab/scripts/'+n,before:hash(at(root,'.collab/scripts/'+n)),after:hash(path.join(pkg,'scripts',n)),source:'scripts/'+n}));
- changes.push({path:'.collab/installation.json',before:hash(at(root,'.collab/installation.json')),after:installationHash(current),source:null});
- const plan={schema_version:1,project:path.resolve(root),from,to:info.version,package_sha256:info.hash,protected:protectedState(root),changes};
+ const chain=versionChain(),i=chain.indexOf(from),j=chain.indexOf(info.version);
+ if(j-i!==1)throw Error('STEP_REQUIRED: 当前 '+from+' 需先升级到 '+(i>=0&&chain[i+1]?chain[i+1]:'（未知下一版）')+' 再升 '+info.version+'（逐版升级）');
+ const changes=SCRIPT_ROWS.map(p=>({path:p,before:hash(at(root,p)),after:hash(path.join(pkg,sourceOf(p))),source:sourceOf(p)}));
+ for(const row of current.files.filter(r=>upgradable(r.path)&&!SCRIPT_ROWS.includes(r.path)).sort((a,b)=>a.path.localeCompare(b.path))){
+  const before=hash(at(root,row.path));
+  if(before!==row.sha256)changes.push({path:row.path,before,after:row.sha256,source:sourceOf(row.path)});
+ }
+ changes.push({path:INSTALL_ROW,before:hash(at(root,INSTALL_ROW)),after:installationHash(current),source:null});
+ const protocol_changes=current.files.filter(r=>protocolLike(r.path)&&hash(at(root,r.path))!==r.sha256).map(r=>r.path).sort();
+ const plan={schema_version:1,project:path.resolve(root),from,to:info.version,package_sha256:info.hash,protected:protectedState(root),changes,protocol_changes};
  return {status:'UPGRADE_AVAILABLE',...plan,plan_id:digest(bytes(plan))};
 }
 function txPath(root,id){if(!/^[a-f0-9]{64}(?:-[1-9][0-9]*)?$/.test(id))throw Error('INVALID_TRANSACTION');return at(root,'.collab/artifacts/upgrades/'+id);}
 function readTx(root,id){packageInfo();const dir=txPath(root,id),record=json(at(dir,'transaction.json'));
  if(record.plan.plan_id!==id.split('-')[0]||record.plan.project!==path.resolve(root)||record.plan.package_sha256!==packageInfo().hash)throw Error('TRANSACTION_BINDING');
  const {plan_id,status,...body}=record.plan;if(digest(bytes(body))!==plan_id)throw Error('TRANSACTION_CHANGED');
- const allowed=['.collab/scripts/check-project.mjs','.collab/scripts/ledger-read.mjs','.collab/installation.json'];
- if(JSON.stringify(record.plan.changes.map(r=>r.path))!==JSON.stringify(allowed))throw Error('TRANSACTION_SCOPE');
+ const paths=record.plan.changes.map(r=>r.path);
+ if(paths[paths.length-1]!==INSTALL_ROW||new Set(paths).size!==paths.length||!paths.every(p=>p===INSTALL_ROW||upgradable(p)))throw Error('TRANSACTION_SCOPE');
  const {current}=definitions(),previous=definition(record.plan.from);
  if(record.plan.to!==current.plugin_version||record.plan.from===record.plan.to)throw Error('TRANSACTION_VERSION');
- validateFiles(root,previous.files.filter(r=>!allowed.includes(r.path)));
+ validateFiles(root,previous.files.filter(r=>!paths.includes(r.path)));
  for(const [i,r] of record.plan.changes.entries()){
-  const expectedBefore=i===2?installationHash(previous):previous.files.find(x=>x.path===r.path)?.sha256;
-  const expectedAfter=i===2?digest(bytes(current.installation)):hash(path.join(pkg,'scripts',path.basename(r.path)));
+  const isInstall=r.path===INSTALL_ROW;
+  const expectedBefore=isInstall?installationHash(previous):previous.files.find(x=>x.path===r.path)?.sha256;
+  const expectedAfter=isInstall?digest(bytes(current.installation)):hash(path.join(pkg,sourceOf(r.path)));
   if(r.before!==expectedBefore||r.after!==expectedAfter)throw Error('TRANSACTION_HASH');
   if(hash(at(dir,'staged/'+i))!==r.after||(r.before!==null&&hash(at(dir,'before/'+i))!==r.before))throw Error('BACKUP_CHANGED');
  }

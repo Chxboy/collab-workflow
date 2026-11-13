@@ -1,11 +1,11 @@
 {
   "name": "collab-workflow",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "state": "candidate",
   "files": [
     {
       "path": ".zcode-plugin/plugin.json",
-      "sha256": "200f21f8c30f1fcd18c3ed18109bcae7c2e48242041e67ed0cadbb86c17e7a39",
+      "sha256": "d15a9d23d080732704558a5be77bc50d2bc91b4f96c59f739ebfef18ba790c0d",
       "bytes": 132
     },
     {
@@ -35,8 +35,13 @@
     },
     {
       "path": "compat/0.3.1.json",
-      "sha256": "24a785ba8ecca6e6023efe1bb30bdc2a1e8fb2f0632518e05558a95d346c33c4",
-      "bytes": 4734
+      "sha256": "442b2e6fd7225c70d525c467e2b0a663a43d58e1071ca41eb3194918d9fdc0e6",
+      "bytes": 9793
+    },
+    {
+      "path": "compat/0.3.2.json",
+      "sha256": "5932585b2ef30198b7dcd0efde20bb336269b454a3e7c15d6f48943d0b816a49",
+      "bytes": 9793
     },
     {
       "path": "cordis.patch.yml",
@@ -55,7 +60,7 @@
     },
     {
       "path": "installation.template.json",
-      "sha256": "d8bb6d16ee17576d8a7961eea6241c40fcc444d13ffe63eb976b8dac80999c4f",
+      "sha256": "5f3a4c21c679d8953867c587e65da7ba32595c6a8dcb079d36b08c41deb52d23",
       "bytes": 4796
     },
     {
@@ -65,7 +70,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "4d7daddd8db3d0d3f0be98b2c90b5cc298efb16700921ea373fa8f0e9adb133d",
+      "sha256": "e5c9c30f3ca6f2d4acb471efdbd15b0913692ceafae1c95294788e1e9a32f374",
       "bytes": 287
     },
     {
@@ -75,18 +80,18 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "f169c449f443341e270457b714f320bcbea394d75ad07f534eed02d02886021f",
+      "sha256": "85db0304acde6784c523527cb97ec89feecc18e3d3b138b769ed148ddace0f7e",
       "bytes": 578
     },
     {
       "path": "project-release.json",
-      "sha256": "5932585b2ef30198b7dcd0efde20bb336269b454a3e7c15d6f48943d0b816a49",
+      "sha256": "73f89e43cdf7826069d35de89e78ad769fffdfdc0c536087b7081c030615be4b",
       "bytes": 9793
     },
     {
       "path": "README.md",
-      "sha256": "8fc76929a45ebeeb7f6f60f40c28a4803405d871fd1d25eac84be355680d5845",
-      "bytes": 3717
+      "sha256": "96f29e63aa61e1b7fdc9f0e03db8d1fbcfe3921872a3313fdc54c735ed318faa",
+      "bytes": 4569
     },
     {
       "path": "references/filled-heavy-card.md",
@@ -94,9 +99,19 @@
       "bytes": 4487
     },
     {
+      "path": "references/mainline.md",
+      "sha256": "31451991b3b6a9b5224842c5d805f3a068f1adc342ddc8956892675ee8b1ab1f",
+      "bytes": 2603
+    },
+    {
+      "path": "references/queue-rules.md",
+      "sha256": "c0ed9a860b69810240b2c2d659884c918c23ab8bb2d4eb3d0226cfada26038d0",
+      "bytes": 4739
+    },
+    {
       "path": "references/role-routing.md",
-      "sha256": "1d166239c4a1986f1b93be87a809bce3878a58e72815cfd570f2cd4b3f9c8bbe",
-      "bytes": 2079
+      "sha256": "9c1e2d9767e1b235737016b28333755e9da0ac4a4e51def742e6f21b8033c154",
+      "bytes": 2476
     },
     {
       "path": "resources/framework/hosts/CONTRACT.md",
@@ -210,8 +225,8 @@
     },
     {
       "path": "scripts/build-package.mjs",
-      "sha256": "8b359d39b6f1016658787fa098ebf856bc25689e8101f0bf975b8439e18506bb",
-      "bytes": 2795
+      "sha256": "71173a892a106fcc810387de67d409c0332629c00f283992380c81906279dd20",
+      "bytes": 3178
     },
     {
       "path": "scripts/check-package.mjs",
@@ -220,8 +235,8 @@
     },
     {
       "path": "scripts/check-project.mjs",
-      "sha256": "32afa2f59a2bc3c926539eed6ba67ac31d820603237d62d1d0d16137f7268fa1",
-      "bytes": 6196
+      "sha256": "ee2c9a33b68b0d09f03d8563ad87ac83047c93723443741dbe9b53396c52bd22",
+      "bytes": 6204
     },
     {
       "path": "scripts/ledger-read.mjs",
@@ -230,8 +245,8 @@
     },
     {
       "path": "scripts/upgrade.mjs",
-      "sha256": "a124928aa700abb283e275b1ec3015bd9e950b1451d04064e7970c40ea799160",
-      "bytes": 9825
+      "sha256": "52b19aae4cde127cb11fee9b8014cf9d523d104d991c6d15cf33e42fc6a2a239",
+      "bytes": 11806
     },
     {
       "path": "SKILL_SELECTION.md",
@@ -240,13 +255,13 @@
     },
     {
       "path": "skills/collab-completion-check/SKILL.md",
-      "sha256": "f2b8e2b80c0cafbca5f8722ed2a0eaeb7c5e5dd14c5e4fda35571da5955788da",
-      "bytes": 1046
+      "sha256": "61c7daff197025ed1cb0072f7f61fdbf223daa13037fd6a9503ee91d2a7e4a5f",
+      "bytes": 1326
     },
     {
       "path": "skills/collab-context-handoff/SKILL.md",
-      "sha256": "e1d4fedf023b4b584ec7137ca2bc62f3c8a53542ac77f6e3a740fa26a80ddc50",
-      "bytes": 1381
+      "sha256": "3d4c88d9dc5ef0ae53eb4fb6cbd1101e2b5e268426c305ba8ec65e90e3cf7407",
+      "bytes": 1692
     },
     {
       "path": "skills/collab-design/SKILL.md",
@@ -255,8 +270,8 @@
     },
     {
       "path": "skills/collab-onboard/SKILL.md",
-      "sha256": "a2e68d7f49b08ecd97045ca2c62c80b5683695ce8ccd707bd902b8dcb8ad1e95",
-      "bytes": 6755
+      "sha256": "1842c20109ea1e1a9bd8e60161db45c4a1b652711e6661a3a175885983ec8869",
+      "bytes": 7615
     },
     {
       "path": "skills/collab-parallel-work/SKILL.md",
@@ -265,13 +280,18 @@
     },
     {
       "path": "skills/collab-upgrade/SKILL.md",
-      "sha256": "f74679b42e924f26d9f1087234719fad52b96523ab8bdbafefe6aee4487c632a",
-      "bytes": 3671
+      "sha256": "d66dfa0c1d6601554262a82b7481c0bfb80656feb11bb914d8f8b70e7f29b77e",
+      "bytes": 3942
     },
     {
       "path": "sources.lock.json",
       "sha256": "a8a45533d20176d34978a39f7f65abe09c18bba353d3150f00e732ef89f56fc9",
       "bytes": 3920
+    },
+    {
+      "path": "templates/queue.md",
+      "sha256": "ac260d9ee6d7aa4baeaa971bff1256dcb6fe1fcd56800ce95b51f83c71efa14a",
+      "bytes": 746
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",

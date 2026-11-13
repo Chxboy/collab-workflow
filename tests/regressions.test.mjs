@@ -39,13 +39,16 @@ await test('ledgerBinding rejects conflicting environment and accepts declared p
   assert.equal(mod.ledgerBinding(root, project, {}).warnings.length, 1, 'stray default ledger is reported');
 });
 
-await test('upgrade plan touches only scripts and installation record (payload stays)', async () => {
-  const {inspect} = await import(pathToFileURL(path.join(pkg, 'scripts/upgrade.mjs')).href);
-  assert.equal(typeof inspect, 'function');
-  // 结构性断言：升级定义来自 compat/ 与 project-release，载荷行不在 change 集合内。
-  const rel = JSON.parse(fs.readFileSync(path.join(pkg, 'project-release.json'), 'utf8'));
-  const payloadRows = rel.files.filter(r => r.path.startsWith('.collab/resources/') || r.path === '.collab/payload.lock.json');
-  assert.ok(payloadRows.length >= 22, 'payload rows exist in release definition');
+await test('upgrade scope whitelist: runtime and scripts in, protocol and ledger out', async () => {
+  const { upgradeScope } = await import(pathToFileURL(path.join(pkg, 'scripts/upgrade.mjs')).href);
+  assert.equal(upgradeScope('.collab/resources/runtime/team-cli/src/store.js'), true);
+  assert.equal(upgradeScope('.collab/scripts/check-project.mjs'), true);
+  assert.equal(upgradeScope('.collab/installation.json'), true);
+  assert.equal(upgradeScope('.collab/payload.lock.json'), true);
+  assert.equal(upgradeScope('.collab/resources/framework/protocol/CORE.md'), false);
+  assert.equal(upgradeScope('.collab/protocol/releases/0.1.0/CORE.md'), false);
+  assert.equal(upgradeScope('.collab/resources/framework/project/CONFIG.md'), false);
+  assert.equal(upgradeScope('.collab/ledger/demo/cards.json'), false);
 });
 
 const passed = cases.filter(c => c.pass).length;
