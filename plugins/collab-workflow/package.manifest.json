@@ -104,11 +104,6 @@
       "bytes": 2603
     },
     {
-      "path": "references/queue-rules.md",
-      "sha256": "c0ed9a860b69810240b2c2d659884c918c23ab8bb2d4eb3d0226cfada26038d0",
-      "bytes": 4739
-    },
-    {
       "path": "references/role-routing.md",
       "sha256": "9c1e2d9767e1b235737016b28333755e9da0ac4a4e51def742e6f21b8033c154",
       "bytes": 2476
@@ -287,11 +282,6 @@
       "path": "sources.lock.json",
       "sha256": "a8a45533d20176d34978a39f7f65abe09c18bba353d3150f00e732ef89f56fc9",
       "bytes": 3920
-    },
-    {
-      "path": "templates/queue.md",
-      "sha256": "ac260d9ee6d7aa4baeaa971bff1256dcb6fe1fcd56800ce95b51f83c71efa14a",
-      "bytes": 746
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
