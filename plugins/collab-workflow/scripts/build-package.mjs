@@ -28,4 +28,8 @@ save('project-release.json',{plugin_version:version,files,installation});save('i
 // 避免"升级换了 runtime 但项目侧 payload.lock 仍旧"的自相矛盾包。
 for(const row of read('payload.lock.json').files){if(!fs.existsSync(path.join(root,row.path))||sha(path.join(root,row.path))!==row.sha256)throw Error('PAYLOAD_LOCK_STALE '+row.path);}
 const inventory=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isSymbolicLink())throw Error('Linked package');if(e.isDirectory()){if(e.name==='.mimosa')continue;walk(p);}else{const rel=path.relative(root,p).replace(/\\/g,'/');if(rel!=='package.manifest.json')inventory.push({path:rel,sha256:sha(p),bytes:fs.statSync(p).size});}}}
-walk(root);inventory.sort((a,b)=>a.path.localeCompare(b.path));save('package.manifest.json',{name:'collab-workflow',version,state:'candidate',files:inventory});console.log(JSON.stringify({action:'source-assembly',version,files:inventory.length,project_initialized:false}));
+walk(root);inventory.sort((a,b)=>a.path.localeCompare(b.path));save('package.manifest.json',{name:'collab-workflow',version,state:'candidate',files:inventory});
+// 构建清单来自工作树；工作树与 HEAD 不一致的文件一旦不随本次提交，发布快照就会过不了自己的包检查。
+// 这里只警告不阻断（发版前由维护者决定提交或移出）。
+let dirty=[];try{const s=require('node:child_process').execSync('git status --porcelain -- .',{cwd:root,encoding:'utf8'});dirty=s.split('\n').map(x=>x.trim()).filter(Boolean);}catch(e){}
+console.log(JSON.stringify({action:'source-assembly',version,files:inventory.length,project_initialized:false,uncommitted_paths:dirty}));
