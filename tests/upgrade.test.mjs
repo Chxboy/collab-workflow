@@ -4,7 +4,7 @@ import {inspect,apply,resume,rollback} from '../plugins/collab-workflow/scripts/
 import {checkProject} from '../plugins/collab-workflow/scripts/check-project.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const fixtureRoot=path.join(here,'fixtures');
-const [out,legacy=path.join(fixtureRoot,'0.3.4'),previous=path.join(fixtureRoot,'0.2.0'),version030=path.join(fixtureRoot,'0.3.0'),legacy010=path.join(fixtureRoot,'0.1.0'),version032=path.join(fixtureRoot,'0.3.2'),version033=path.join(fixtureRoot,'0.3.3')]=process.argv.slice(2);
+const [out,legacy=path.join(fixtureRoot,'0.3.5'),previous=path.join(fixtureRoot,'0.2.0'),version030=path.join(fixtureRoot,'0.3.0'),legacy010=path.join(fixtureRoot,'0.1.0'),version032=path.join(fixtureRoot,'0.3.2'),version033=path.join(fixtureRoot,'0.3.3'),version034=path.join(fixtureRoot,'0.3.4')]=process.argv.slice(2);
 if(!out||!path.isAbsolute(out)||fs.existsSync(out))throw Error('Supply unused ABSOLUTE_OUTPUT');
 const current=path.join(here,'../plugins/collab-workflow');
 const resourceSource=fs.existsSync(path.join(legacy,'resources'))?legacy:current;
@@ -24,7 +24,7 @@ function fixture(name,source=legacy){const p=path.join(out,name),c=path.join(p,'
 const kept=p=>['README.md','AGENTS.md','src/app.js','.collab/project.json','.collab/hosts/local.json','.collab/hosts/policy.json','.collab/handoff.md','.collab/testing/owner.json','.collab/artifacts/old-evidence.txt','.collab/ledger/'+path.basename(p)+'/cards.json'].map(r=>[r,sha(path.join(p,r))]);
 function adopt(p,source){for(const n of ['check-project.mjs','ledger-read.mjs'])fs.copyFileSync(path.join(source,'scripts',n),path.join(p,'.collab/scripts',n));fs.copyFileSync(path.join(source,'installation.template.json'),path.join(p,'.collab/installation.json'));return p;}
 const cases=[];async function test(name,fn){try{await fn();cases.push({name,pass:true});}catch(e){cases.push({name,pass:false,error:e.stack});}}
-await test('inspect is read-only and recognizes legacy and fresh current',()=>{const p=fixture('inspect'),before=snapshot(p);assert.equal(inspect(p).from,'0.3.4');assert.equal(inspect(p).to,'0.3.5');assert.equal(snapshot(p),before);
+await test('inspect is read-only and recognizes legacy and fresh current',()=>{const p=fixture('inspect'),before=snapshot(p);assert.equal(inspect(p).from,'0.3.5');assert.equal(inspect(p).to,'0.3.6');assert.equal(snapshot(p),before);
  const fresh=fixture('fresh',current),pkg=current;for(const n of ['check-project.mjs','ledger-read.mjs'])fs.copyFileSync(path.join(pkg,'scripts',n),path.join(fresh,'.collab/scripts',n));fs.copyFileSync(path.join(pkg,'installation.template.json'),path.join(fresh,'.collab/installation.json'));const after=snapshot(fresh);assert.equal(inspect(fresh).status,'UP_TO_DATE');assert.equal(snapshot(fresh),after);});
 await test('upgrade preserves custom configuration nonempty ledger and evidence',()=>{const p=fixture('preserve'),before=kept(p);const result=apply(p,inspect(p));assert.equal(result.status,'UPGRADED');assert.deepEqual(kept(p),before);assert.equal(inspect(p).status,'UP_TO_DATE');});
 await test('same plan repeat is idempotent',()=>{const p=fixture('repeat'),plan=inspect(p);const a=apply(p,plan),before=snapshot(p),b=apply(p,plan);assert.equal(a.transaction,b.transaction);assert.equal(snapshot(p),before);});
@@ -37,36 +37,36 @@ await test('interrupted mixed states resume; third hash and fixed conflict rejec
 await test('rollback interruption direction and linked path refusal',()=>{const p=fixture('rollback-interrupted'),a=apply(p,inspect(p)),tx=path.join(p,'.collab/artifacts/upgrades',a.transaction),r=read(path.join(tx,'transaction.json'));r.status='rolling_back';write(path.join(tx,'transaction.json'),r);fs.mkdirSync(path.join(tx,'quarantine'));fs.copyFileSync(path.join(p,'.collab/installation.json'),path.join(tx,'quarantine/2'));const interrupted=snapshot(p);assert.throws(()=>resume(p,a.transaction),/ROLLBACK_IN_PROGRESS/);assert.equal(snapshot(p),interrupted);assert.equal(rollback(p,a.transaction).status,'ROLLED_BACK');
  const q=fixture('links'),original=path.join(q,'.collab/scripts'),moved=path.join(out,'outside-link-target');fs.renameSync(original,moved);fs.symlinkSync(moved,original,process.platform==='win32'?'junction':'dir');assert.throws(()=>inspect(q),/linked/i);});
 await test('non-adjacent versions are refused with STEP_REQUIRED',()=>{
- for(const source of [legacy010,previous,version030,version032,version033]){const p=fixture('step-'+path.basename(source).replace(/./g,''),source);const before=snapshot(p);assert.throws(()=>inspect(p),/STEP_REQUIRED/);assert.equal(snapshot(p),before);}});
-await test('0.3.4 upgrade rollback and repeat restore exact adopted files',()=>{
+ for(const source of [legacy010,previous,version030,version032,version033,version034]){const p=fixture('step-'+path.basename(source).replace(/./g,''),source);const before=snapshot(p);assert.throws(()=>inspect(p),/STEP_REQUIRED/);assert.equal(snapshot(p),before);}});
+await test('0.3.5 upgrade rollback and repeat restore exact adopted files',()=>{
  const p=adopt(fixture('from032'),legacy),before=kept(p),managed=['check-project.mjs','ledger-read.mjs'].map(n=>['.collab/scripts/'+n,sha(path.join(p,'.collab/scripts',n))]);managed.push(['.collab/installation.json',sha(path.join(p,'.collab/installation.json'))]);
- const initial=snapshot(p),plan=inspect(p);assert.equal(plan.from,'0.3.4');assert.equal(plan.to,'0.3.5');assert.equal(plan.changes.at(-1).path,'.collab/installation.json');assert.equal(snapshot(p),initial);
- const a=apply(p,plan);assert.equal(a.version,'0.3.5');assert.deepEqual(kept(p),before);assert.equal(apply(p,plan).transaction,a.transaction);
- const back=rollback(p,a.transaction);assert.equal(back.version,'0.3.4');for(const [rel,h]of managed)assert.equal(sha(path.join(p,rel)),h);assert.deepEqual(kept(p),before);assert.equal(inspect(p).from,'0.3.4');assert.equal(rollback(p,a.transaction).status,'ALREADY_ROLLED_BACK');
+ const initial=snapshot(p),plan=inspect(p);assert.equal(plan.from,'0.3.5');assert.equal(plan.to,'0.3.6');assert.equal(plan.changes.at(-1).path,'.collab/installation.json');assert.equal(snapshot(p),initial);
+ const a=apply(p,plan);assert.equal(a.version,'0.3.6');assert.deepEqual(kept(p),before);assert.equal(apply(p,plan).transaction,a.transaction);
+ const back=rollback(p,a.transaction);assert.equal(back.version,'0.3.5');for(const [rel,h]of managed)assert.equal(sha(path.join(p,rel)),h);assert.deepEqual(kept(p),before);assert.equal(inspect(p).from,'0.3.5');assert.equal(rollback(p,a.transaction).status,'ALREADY_ROLLED_BACK');
 });
-await test('0.3.4 partial apply and rollback use original installation preimage',()=>{
+await test('0.3.5 partial apply and rollback use original installation preimage',()=>{
  const p=adopt(fixture('partial'),legacy),a=apply(p,inspect(p)),tx=path.join(p,'.collab/artifacts/upgrades',a.transaction),record=read(path.join(tx,'transaction.json'));
- for(const i of [0,record.plan.changes.length-1])fs.copyFileSync(path.join(tx,'before/'+i),path.join(p,record.plan.changes[i].path));record.status='applying';write(path.join(tx,'transaction.json'),record);assert.equal(resume(p,a.transaction).version,'0.3.5');
- const applied=read(path.join(tx,'transaction.json'));applied.status='rolling_back';write(path.join(tx,'transaction.json'),applied);fs.copyFileSync(path.join(tx,'before/'+(record.plan.changes.length-1)),path.join(p,'.collab/installation.json'));const before=snapshot(p);assert.throws(()=>resume(p,a.transaction),/ROLLBACK_IN_PROGRESS/);assert.equal(snapshot(p),before);assert.equal(rollback(p,a.transaction).version,'0.3.4');
+ for(const i of [0,record.plan.changes.length-1])fs.copyFileSync(path.join(tx,'before/'+i),path.join(p,record.plan.changes[i].path));record.status='applying';write(path.join(tx,'transaction.json'),record);assert.equal(resume(p,a.transaction).version,'0.3.6');
+ const applied=read(path.join(tx,'transaction.json'));applied.status='rolling_back';write(path.join(tx,'transaction.json'),applied);fs.copyFileSync(path.join(tx,'before/'+(record.plan.changes.length-1)),path.join(p,'.collab/installation.json'));const before=snapshot(p);assert.throws(()=>resume(p,a.transaction),/ROLLBACK_IN_PROGRESS/);assert.equal(snapshot(p),before);assert.equal(rollback(p,a.transaction).version,'0.3.5');
 });
-await test('0.3.4 modified self-reported installation cannot impersonate trusted release',()=>{
+await test('0.3.5 modified self-reported installation cannot impersonate trusted release',()=>{
  const p=adopt(fixture('forge'),legacy);fs.appendFileSync(path.join(p,'.collab/scripts/check-project.mjs'),'\n// custom');const installed=read(path.join(p,'.collab/installation.json'));installed.managed_files.find(r=>r.path==='.collab/scripts/check-project.mjs').sha256=sha(path.join(p,'.collab/scripts/check-project.mjs'));write(path.join(p,'.collab/installation.json'),installed);const before=snapshot(p);assert.throws(()=>inspect(p),/LOCAL_CONFLICT/);assert.equal(snapshot(p),before);
 });
 await test('payload delta is upgraded and rolled back while protocol files stay untouched',async()=>{
- // 构造一个"下一版"包：0.3.5 冻结为 compat，版本改 0.3.6，只改一个 runtime 文件。
+ // 构造一个"下一版"包：0.3.6 冻结为 compat，版本改 0.3.7，只改一个 runtime 文件。
  const sim=path.join(out,'sim-package');fs.cpSync(current,sim,{recursive:true});
- const release=read(path.join(sim,'project-release.json'));write(path.join(sim,'compat/0.3.5.json'),{plugin_version:'0.3.5',files:release.files,installation:release.installation});
- for(const f of ['package.json','plugin.json','.zcode-plugin/plugin.json']){const j=read(path.join(sim,f));j.version='0.3.6';write(path.join(sim,f),j);}
+ const release=read(path.join(sim,'project-release.json'));write(path.join(sim,'compat/0.3.6.json'),{plugin_version:'0.3.6',files:release.files,installation:release.installation});
+ for(const f of ['package.json','plugin.json','.zcode-plugin/plugin.json']){const j=read(path.join(sim,f));j.version='0.3.7';write(path.join(sim,f),j);}
  fs.appendFileSync(path.join(sim,'resources/runtime/team-cli/src/store.js'),'\n// simulated next-version change\n');
  const simLock=read(path.join(sim,'payload.lock.json'));for(const row of simLock.files)row.sha256=sha(path.join(sim,row.path));write(path.join(sim,'payload.lock.json'),simLock);
- const simChecker=path.join(sim,'scripts/check-project.mjs');fs.writeFileSync(simChecker,fs.readFileSync(simChecker,'utf8').replace("'0.3.5']","'0.3.5','0.3.6']"));
+ const simChecker=path.join(sim,'scripts/check-project.mjs');fs.writeFileSync(simChecker,fs.readFileSync(simChecker,'utf8').replace("'0.3.6']","'0.3.6','0.3.7']"));
  const {spawnSync}=await import('node:child_process');
  const build=spawnSync(process.execPath,[path.join(sim,'scripts/build-package.mjs')],{encoding:'utf8'});
  assert.equal(build.status,0,build.stderr);
  const p=fixture('payload-delta',current);
  const simUpgrade=await import(pathToFileURL(path.join(sim,'scripts/upgrade.mjs')).href);
  const plan=simUpgrade.inspect(p);
- assert.equal(plan.from,'0.3.5');assert.equal(plan.to,'0.3.6');
+ assert.equal(plan.from,'0.3.6');assert.equal(plan.to,'0.3.7');
  const payloadRow=plan.changes.find(r=>r.path==='.collab/resources/runtime/team-cli/src/store.js');
  assert.ok(payloadRow,'payload row must be planned');
  assert.equal(plan.changes.at(-1).path,'.collab/installation.json');
@@ -78,7 +78,7 @@ await test('payload delta is upgraded and rolled back while protocol files stay 
  assert.equal(sha(path.join(p,payloadRow.path)),payloadRow.after);
  assert.equal(sha(path.join(p,'.collab/resources/framework/protocol/CORE.md')),protocolBefore);
  const back=simUpgrade.rollback(p,a.transaction);
- assert.equal(back.version,'0.3.5');
+ assert.equal(back.version,'0.3.6');
  assert.deepEqual(fs.readFileSync(path.join(p,payloadRow.path)),beforeBytes);
 });
 await test('fresh current empty-ledger fixtures accept all three host configurations',()=>{
