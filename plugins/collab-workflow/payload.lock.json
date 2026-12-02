@@ -84,12 +84,12 @@
     },
     {
       "path": "resources/runtime/team-cli/src/tools.js",
-      "sha256": "43f34839b2d77143bb66e1fbe4be33412bbe6c1f6481393a060ddc9580cf420e",
+      "sha256": "bf96b120261eea8e0791a0e8c18e979da395d410ac53c939ce468b90ece9440c",
       "source": "team-cli-v2/src/tools.js"
     },
     {
       "path": "resources/runtime/team-cli/src/store.js",
-      "sha256": "f6df5c6f78682c9d707379bde5d7a53193158ae417664c25e81f99d621f98b9f",
+      "sha256": "23db324d30cac0aa3b35c382427d464d35f88786476d510aea3d5665a43653b8",
       "source": "team-cli-v2/src/store.js"
     },
     {

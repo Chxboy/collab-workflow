@@ -1,7 +1,5 @@
-// 0.3.2 回归：账本绑定检查（可升级面）；同时记录 notes 容量截断的现状限制。
-// 说明：notes 分类别保护需要改 runtime payload，而当前升级通道只替换 .collab/scripts/* 与 installation.json，
-// 载荷字节不随升级替换（见 docs/RELEASE_0.3.2.md「已知限制」）。因此本文件把该行为固定为"现状断言"，
-// 待载荷升级通道落地后再改为期望行为。
+// 0.3.2 回归：账本绑定检查（可升级面）；notes 容量截断按类别保护 decision（DISPATCH-EXEC-20261129-02）。
+// 期望行为：超 500 时先丢最旧的非 decision，decision 全保留；此处按期望行为固定断言。
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,7 +10,7 @@ const cases = [];
 const test = async (name, fn) => { try { await fn(); cases.push({name, pass: true}); } catch (e) { cases.push({name, pass: false, error: e.stack || e.message}); } };
 const reimport = f => pathToFileURL(f).href + '?v=' + Math.random().toString(36).slice(2);
 
-await test('notes cap today drops by order only (known limitation, fix needs payload upgrade)', async () => {
+await test('notes cap keeps all decisions, dropping oldest non-decisions first', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'notes-cap-'));
   process.env.TEAM_COLLAB_DATA_DIR = dir;
   process.env.TEAM_COLLAB_WORKSPACE = 'cap';
@@ -21,9 +19,15 @@ await test('notes cap today drops by order only (known limitation, fix needs pay
   for (let i = 1; i <= 300; i++) store.addNote({category: 'info', text: 'i' + i});
   const data = store.loadNotes();
   assert.equal(data.notes.length, 500, 'cap stays at 500');
-  const decisions = data.notes.filter(n => n.category === 'decision').length;
-  assert.ok(decisions < 300, 'known limitation: oldest entries drop regardless of category (100 decisions lost here)');
-  assert.equal(store.loadNotes().notes_trimmed_total, undefined, 'no trim accounting exists yet');
+  const decisions = data.notes.filter(n => n.category === 'decision');
+  assert.equal(decisions.length, 300, 'all 300 decisions are kept');
+  assert.deepEqual(decisions.map(n => n.text), Array.from({length: 300}, (_, i) => 'd' + (i + 1)), 'decisions keep their seq order');
+  const infos = data.notes.filter(n => n.category === 'info');
+  assert.equal(infos.length, 200, 'only the oldest 100 infos are dropped');
+  assert.deepEqual(infos.map(n => n.text), Array.from({length: 200}, (_, i) => 'i' + (i + 101)), 'latest 200 infos are kept');
+  const seqs = data.notes.map(n => n.seq);
+  assert.deepEqual(seqs, [...seqs].sort((a, b) => a - b), 'kept notes stay ordered by seq');
+  assert.equal(data.notes_trimmed_total, undefined, 'no trim accounting field is added');
 });
 
 await test('ledgerBinding rejects conflicting environment and accepts declared paths', async () => {

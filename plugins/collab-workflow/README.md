@@ -1,15 +1,27 @@
-# 协作框架技能插件 0.3.3
-本版纳入设计路由与通用设计方法；旧发行快照保持原样。接入、委托设计与交接时按 [项目角色路由](references/role-routing.md) 选择项目实际采用的规则。
+# 协作框架技能插件 0.3.4
+
+本版并入账本身份修复、decision 保护与外厂 CLI 审计边界。接入、委托设计与交接时按 [项目角色路由](references/role-routing.md) 选择项目实际采用的规则。
+
 入口：启用插件后说“在当前项目初始化协作框架”，或调用 collab-onboard。宿主模型读取项目，再用原生文件工具建立 .collab；插件加载本身不会写项目。
+
+0.3.4 相对 0.3.3 的变化（协议仍为 0.1.0、配置 schema 仍为 2）：
+- **裁决口回单 `by` 必填**：`TEAM_ROLE=ARBITRATOR` 代填回单必须显式 `--by`；缺失即拒绝且不落账，执行位自交缺省仍 `by=from`。
+- **notes 容量保护 decision 类**：超 500 时先丢最旧非 decision；decision 自身超 500 时保留最新 500；未超限写入逐字节不变。
+- **外厂 CLI 审计边界**：agy、doubao、Codex 等只作独立审计/调研，不做执行/设计权威；审计单元冻结对象、只读、clean-room 关记忆底座、带锚报告。见 [外厂 CLI 审计边界](references/external-audit.md)。
+- **事项队列补充与 relay 参考随版**：`references/queue-rules.md`、`templates/queue.md`、`references/relay.md`；采用关系仍由项目登记，升级脚本不自动启用。
+- **升级链**：新增 `compat/0.3.3.json`；支持 0.3.3→0.3.4 相邻升级，0.3.2 及更早返回 `STEP_REQUIRED`。
+
 0.3.3 相对 0.3.2 的变化（协议仍为 0.1.0、配置 schema 仍为 2）：
 - **载荷升级通道**：升级可替换 `.collab/resources/runtime/**`（与既有的两份托管脚本），协议正文（`framework/protocol/**`、`protocol/releases/**`）、schema/CONFIG 与示例**不自动替换**；计划中另列 `protocol_changes` 供人工判断。设计见 `docs/DESIGN_PAYLOAD_UPGRADE.md`。
-- **逐版升级**：只允许相邻版本升级（如 0.3.2→0.3.3）；跨版会以 `STEP_REQUIRED` 拒绝并给出应先到达的版本。
+- **逐版升级**：只允许相邻版本升级；跨版会以 `STEP_REQUIRED` 拒绝并给出应先到达的版本。
 - 新增 `references/mainline.md`（协议补充 2：主线位置约定）。
+
 0.3.2 相对 0.3.1 的变化（协议仍为 0.1.0、配置 schema 仍为 2、22 件 resources 与运行时字节保持不变）：
 - 账本绑定检查：check-project 新增导出 ledgerBinding 与返回字段 ledger_binding——环境变量与 project.json 声明不一致即报错，并提示游离的 _default 账本（防第二账本）。这是 .collab/scripts 可升级面，旧项目升级即生效。
 - 新增 references/filled-heavy-card.md：一张重卡 dispatch→receipt→verify→gate 的填好样例，含一次 HOLD 返修全过程与常见错法对照。属包级文档，不进入项目 payload。
-- 已知限制：notes 容量截断仍按时间顺序淘汰，不区分 decision 类别（决策审计对象可能被截断）。该修复需改 runtime payload，而当前升级通道只替换 .collab/scripts/* 与 installation.json，载荷不随升级更新，故留待载荷升级通道落地，详见 docs/RELEASE_0.3.2.md。
+
 0.3.1 及更早含接入、主动升级、设计与三份协作方法，共六个 skill，22 件 resources。插件加载不写项目，没有后台派工。
+
 首次接入、已有项目续接的精确步骤都在 skills/collab-onboard/SKILL.md。设计方案、结构取舍或缺口评估按需用 [collab-design](skills/collab-design/SKILL.md)，方法按任务需要加载，不要求全部常驻。
 兼容范围见 HOSTS.md，来源与取舍见 SKILL_SELECTION.md、THIRD_PARTY_NOTICES.md、ADAPTATIONS.md。
 本插件不声称运行时强制scope或可选复验gate；工具能力与本任务授权须由模型核对。
@@ -17,6 +29,6 @@
 包检查：node scripts/check-package.mjs；项目检查：node scripts/check-project.mjs ABSOLUTE_PROJECT_ROOT --initial。
 固定payload在resources/，源码来源在payload.lock.json；包完整性在package.manifest.json。上游未改原件位于third_party，文件名SOURCE.md避免额外skill发现。
 
-已有项目升级请主动调用 collab-upgrade。先执行 `node scripts/upgrade.mjs inspect ABSOLUTE_PROJECT_ROOT`，只读输出绑定项目与包指纹的计划。用户明确升级请求即允许无冲突地保存计划并 apply；仅检查请求停在输出，新增授权冲突才询问。**只支持相邻版本逐版升级**（0.1.0→0.2.0→0.3.0→0.3.1→0.3.2→0.3.3），跨版返回 `STEP_REQUIRED` 并提示应先到达的版本。可自动替换：两份托管脚本、`.collab/resources/runtime/**`、`.collab/payload.lock.json` 与 `installation.json`；协议正文、schema/CONFIG 与示例不自动替换（计划里单列 `protocol_changes`）。配置、账本、项目业务文件保留。恢复用 `resume PROJECT --transaction ID`，回退用 `rollback PROJECT --transaction ID`，恢复到实际来源版本；备份与隔离件保留在项目 `.collab/artifacts/upgrades/`。旧事务由原包处理。升级会调用包内可信检查器，不启动孙子进程；旧 ledger-read.mjs 的 DSH 限权行为沿袭。
+已有项目升级请主动调用 collab-upgrade。先执行 `node scripts/upgrade.mjs inspect ABSOLUTE_PROJECT_ROOT`，只读输出绑定项目与包指纹的计划。用户明确升级请求即允许无冲突地保存计划并 apply；仅检查请求停在输出，新增授权冲突才询问。**只支持相邻版本逐版升级**（0.1.0→0.2.0→0.3.0→0.3.1→0.3.2→0.3.3→0.3.4），跨版返回 `STEP_REQUIRED` 并提示应先到达的版本。可自动替换：两份托管脚本、`.collab/resources/runtime/**`、`.collab/payload.lock.json` 与 `installation.json`；协议正文、schema/CONFIG 与示例不自动替换（计划里单列 `protocol_changes`）。配置、账本、项目业务文件保留。恢复用 `resume PROJECT --transaction ID`，回退用 `rollback PROJECT --transaction ID`，恢复到实际来源版本；备份与隔离件保留在项目 `.collab/artifacts/upgrades/`。旧事务由原包处理。升级会调用包内可信检查器，不启动孙子进程；旧 ledger-read.mjs 的 DSH 限权行为沿袭。
 
-新接入由宿主模型复制 installation.template.json 到 .collab/installation.json。该记录和项目实际文件一起核验；同版仍检查托管字节。构建命令 `node scripts/build-package.mjs` 只重建本包元数据，无需历史测试目录。0.3.2 的三宿主实机发现与加载尚未验证，0.1.0 历史范围见 HOSTS.md。
+新接入由宿主模型复制 installation.template.json 到 .collab/installation.json。该记录和项目实际文件一起核验；同版仍检查托管字节。构建命令 `node scripts/build-package.mjs` 只重建本包元数据，无需历史测试目录。三宿主原生加载与真实项目接入未在本版复验，0.1.0 历史范围见 HOSTS.md。

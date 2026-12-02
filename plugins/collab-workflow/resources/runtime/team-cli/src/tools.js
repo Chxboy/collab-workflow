@@ -368,6 +368,14 @@ const handlers = {
       return fail(`Invalid card_id format: "${card_id}". Expected: DISPATCH-<DESIGN|EXEC|USER>-<YYYYMMDD>-<serial 2+ digits>`);
     }
 
+    // 审计缺口修复（卡 DISPATCH-EXEC-20261129-01）：裁决口进程（TEAM_ROLE=ARBITRATOR）代填回单时
+    // 必须显式声明 by；缺失即拒绝且不落账——禁止静默把 by 默认成 from 而丢失代填痕迹。
+    // 执行位自交（无 TEAM_ROLE）缺省 by=from 行为不变；守卫只认 ARBITRATOR，其他 TEAM_ROLE 值不受影响。
+    const hasExplicitBy = by !== undefined && by !== null && String(by).trim() !== '';
+    if (process.env.TEAM_ROLE === 'ARBITRATOR' && !hasExplicitBy) {
+      return fail('Receipt rejected (TEAM_ROLE=ARBITRATOR): 裁决口代填回单必须显式提供 --by <实际回单方>（如 --by ARBITRATOR），禁止静默默认 by=from。本条未落账（receipt 未登记）。');
+    }
+
     const receipt = {
       card_id, from, verdict, conclusion,
       anchors: anchors || [],
@@ -376,7 +384,7 @@ const handlers = {
       threeState: threeState || null,
       pending: pending || [],
       // 实际回单方：缺省即 from 本人；主会话代填时必须显式给出（AGENTS §三点六「by 字段如实记录实际回单方」）
-      by: (by && String(by).trim()) || from,
+      by: hasExplicitBy ? String(by).trim() : from,
       read: false,
       ts: now(),
     };

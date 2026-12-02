@@ -35,7 +35,7 @@ export function checkProject(root,{initial=false,env=process.env}={}){
   const installationPath=safe(root,'.collab/installation.json');
   if(fs.existsSync(installationPath)){
     const installation=read(root,'.collab/installation.json');
-    if(!['0.2.0','0.3.0','0.3.1','0.3.2','0.3.3'].includes(installation.plugin_version)||installation.protocol_version!=='0.1.0'||installation.schema_version!==2||!Array.isArray(installation.managed_files))throw new Error('installation record invalid');
+    if(!['0.2.0','0.3.0','0.3.1','0.3.2','0.3.3','0.3.4'].includes(installation.plugin_version)||installation.protocol_version!=='0.1.0'||installation.schema_version!==2||!Array.isArray(installation.managed_files))throw new Error('installation record invalid');
     for(const row of installation.managed_files)if(!row.path.startsWith('.collab/')||sha(safe(root,row.path))!==row.sha256)throw new Error('installation managed file mismatch');
   }
   const owner=read(root,'.collab/testing/owner.json');if(owner.schema_version!==1||owner.project_id!==project.project_id||typeof owner.owner_id!=='string'||!/^[0-9a-f-]{36}$/i.test(owner.owner_id)||owner.testing_root!=='.collab/testing'||typeof owner.created_at!=='string'||!Number.isFinite(Date.parse(owner.created_at)))throw new Error('testing owner invalid');

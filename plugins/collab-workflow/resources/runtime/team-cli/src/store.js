@@ -210,6 +210,26 @@ export function allMembers() {
 }
 
 // ---- Notes ----
+// Capacity policy (DISPATCH-EXEC-20261129-02): when over the cap, drop the oldest
+// non-decision notes first; decision notes are retained preferentially. If decisions
+// alone reach the cap, keep only the latest cap decisions (append/seq order).
+const NOTES_CAP = 500;
+
+function capNotes(notes) {
+  if (notes.length <= NOTES_CAP) return notes;
+  const isDecision = n => n && n.category === 'decision';
+  const decisionCount = notes.reduce((count, n) => count + (isDecision(n) ? 1 : 0), 0);
+  if (decisionCount >= NOTES_CAP) return notes.filter(isDecision).slice(-NOTES_CAP);
+  let dropNonDecisions = notes.length - NOTES_CAP;
+  return notes.filter(n => {
+    if (dropNonDecisions > 0 && !isDecision(n)) {
+      dropNonDecisions -= 1;
+      return false;
+    }
+    return true;
+  });
+}
+
 export function loadNotes() {
   return readJSON(FILES.NOTES, { notes: [] });
 }
@@ -230,8 +250,8 @@ export function addNote(note) {
     data.next_note_seq = note.seq + 1;
   }
   data.notes.push(note);
-  // keep last 500 notes
-  if (data.notes.length > 500) data.notes = data.notes.slice(-500);
+  // keep at most 500 notes, protecting decision notes (DISPATCH-EXEC-20261129-02)
+  if (data.notes.length > NOTES_CAP) data.notes = capNotes(data.notes);
   writeJSON(FILES.NOTES, data);
   return note;
 }

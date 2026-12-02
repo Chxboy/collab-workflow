@@ -2,7 +2,9 @@
 
 由宿主模型驱动的项目协作框架，适配 DSH、Codex 和 ZCode。插件提供技能；模型按项目规则与用户授权建立项目内 `.collab/`，复验默认关闭，可按重卡或阶段配置。
 
-当前公开试用版 **0.3.1**，自有内容采用 [0BSD](LICENSE)，Copyright © 2026 Chxboy。第三方内容保留 MIT 许可，见 [声明](plugins/collab-workflow/THIRD_PARTY_NOTICES.md)。
+当前公开试用版 **0.3.4**，自有内容采用 [0BSD](LICENSE)，Copyright © 2026 Chxboy。第三方内容保留 MIT 许可，见 [声明](plugins/collab-workflow/THIRD_PARTY_NOTICES.md)。
+
+0.3.4 并入：裁决口回单 `by` 必填、notes 保护 decision 类、外厂 CLI 审计边界、事项队列补充与 relay 参考；协议仍 0.1.0/schema2。发行说明见 [docs/RELEASE_0.3.4.md](docs/RELEASE_0.3.4.md)。
 
 ## 六个技能
 - collab-onboard：新项目接入及已有项目续接。

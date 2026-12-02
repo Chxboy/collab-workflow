@@ -37,10 +37,12 @@ description: 用户要求在项目接入或续接协作框架时，由宿主模�
 cards.json={"cards":{}}；receipts.json={"receipts":[],"next_seq":1}；members.json={"members":{}}；notes.json={"notes":[]}；proposals.json={"proposals":{},"next_seq":1}；workers.json={"workers":{}}。
 建立.collab/artifacts/、.collab/testing/runs/。创建testing/owner.json：{"schema_version":1,"project_id":"与配置相同","owner_id":"生成UUID","testing_root":".collab/testing","created_at":"实际UTC ISO时间"}。不要创建假测试run或假业务任务。
 建立.collab/README.md：读取project.json → protocol发布件 → hosts配置 → ledger → handoff；列出下述检查命令。建立.collab/handoff.md记录初始化事实、未确认能力、未运行业务验证及下一步；账本仍是状态权威。
+新项目无冲突初始化还需读 [事项队列补充](../../references/queue-rules.md)：先找已有队列并复用；无入口才按 [空表模板](../../templates/queue.md) 创建 `.collab/queue.md`。把补充原字节复制为 `.collab/QUEUE_RULES.md` 并追加到 authority_docs，按补充要求在 README 登记版本、来源指纹、队列路径和维护责任；该步骤扩展上表允许创建的项目文件，不修改固定 payload。保持空表和空账本，不派示例任务。已有实例续接保留原采用关系，仅在用户授权采用本补充后另行接入，脚本升级不自动添加。
 缺根AGENTS时创建短指针：本项目三宿主协作任务先读.collab/README.md；其他宿主旧分支不被自动启用。已有规则按前述兼容判断处理，不复制协议正文。
 
 ## 检查与交付
 运行 node "<PROJECT>/.collab/scripts/check-project.mjs" "<PROJECT>" --initial；该工具只读，核配置/引用/指纹/目录/空账本。续接去掉--initial。再用 node "<PROJECT>/.collab/scripts/ledger-read.mjs" "<PROJECT>" state 查询空账本；该助手显式绑定两个环境变量，冲突拒绝，只开放state/brief。
 退出码、实测值、创建文件行锚与缺项如实回报。没有业务任务时停在“项目协作已就绪”，不派假卡、不跑业务测试、不声称三宿主已实联。
+采用队列补充时另按其“采用后核对”检查实际路径、空表或既有队列保留、来源指纹和引用；check-project 的 PASS 不包含队列语义验证。交付中注明采用的补充版本及队列入口。
 复制resources时按payload.lock.files逐文件复制并核对SHA256，不使用通配树推断目录层级。Windows运行Node时选择Get-Command返回的单个Application路径；多个Source不能拼接作为执行命令。已有实例保持原采用版本；用户主动要求检查/升级时调用collab-upgrade，不因插件新版本而自动改项目。任何接入操作均不维护个人或宿主持久记忆。
 复验、并行和完成核验按任务配置触发；可按需加载collab-completion-check、collab-parallel-work、collab-context-handoff。本包不提供新写账本包装器；重卡使用固定CLI需先按协议核授权、环境和项目保留策略，旧临时锁释放行为另行说明，不能宣称已具有schema2权限强制或复验gate锁。
