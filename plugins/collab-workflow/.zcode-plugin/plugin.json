@@ -1,6 +1,6 @@
 {
   "name": "collab-workflow",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "模型驱动的项目协作流程",
   "skills": "./skills"
 }

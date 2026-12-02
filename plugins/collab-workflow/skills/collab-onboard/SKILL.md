@@ -12,6 +12,19 @@ description: 用户要求在项目接入或续接协作框架时，由宿主模�
 3. 无有效实例且已获无冲突的新接入授权时，读包内 ../../resources/framework/protocol/CORE.md、ROLES.md，以及 ../../resources/framework/project/CONFIG.md、TESTING.md 和三个schema，再按下表初始化。仅有testing不算实例；残缺或未知配置先按步骤2交回。保留用户可选复验和单一账本。
 
 ## 用原生文件工具建立实例
+
+## 接入前置（Windows／白名单仓）
+
+- 项目根必须传**绝对路径**；Git Bash 下用 `pwd -W`，不要传 `.`（checker 的 `safe()` 只接受绝对路径）。
+- 若项目 `core.autocrlf=true`，先写 `.gitattributes` 四行，避免重克隆后 payload 行尾变化导致 SHA 失败：
+  ```
+  .collab/resources/** -text
+  .collab/protocol/releases/** -text
+  .collab/payload.lock.json -text
+  .collab/installation.json -text
+  ```
+- `.gitignore` 首行 `*` 的白名单仓，必须显式放行 `.collab/**`；否则接入后无 diff／无历史／无回退面。
+
 项目内只创建下表内容，使用宿主Write/Edit/文件复制能力，不修改业务源文件。复制是固定payload的逐字节副本，不是第二编辑权威。复制前核对包清单；原文件存在且一致可复用，不一致停下。
 
 | 包内来源 | 项目内目的地 |
@@ -42,6 +55,7 @@ cards.json={"cards":{}}；receipts.json={"receipts":[],"next_seq":1}；members.j
 
 ## 检查与交付
 运行 node "<PROJECT>/.collab/scripts/check-project.mjs" "<PROJECT>" --initial；该工具只读，核配置/引用/指纹/目录/空账本。续接去掉--initial。再用 node "<PROJECT>/.collab/scripts/ledger-read.mjs" "<PROJECT>" state 查询空账本；该助手显式绑定两个环境变量，冲突拒绝，只开放state/brief。
+`PASS_SCOPED` 只表示结构/托管件就绪；同时看 `structure`、`runtime_verified`、`ledger_bound`。env 未设时 `ledgerBinding` 会给 warning，`PASS_SCOPED` 不等于“实际已绑定账本”。协议 manifest 可能标 `candidate`；采用关系与项目附加条款以项目 README/handoff/authority_docs 登记，不以插件自标为生效依据。
 退出码、实测值、创建文件行锚与缺项如实回报。没有业务任务时停在“项目协作已就绪”，不派假卡、不跑业务测试、不声称三宿主已实联。
 采用队列补充时另按其“采用后核对”检查实际路径、空表或既有队列保留、来源指纹和引用；check-project 的 PASS 不包含队列语义验证。交付中注明采用的补充版本及队列入口。
 复制resources时按payload.lock.files逐文件复制并核对SHA256，不使用通配树推断目录层级。Windows运行Node时选择Get-Command返回的单个Application路径；多个Source不能拼接作为执行命令。已有实例保持原采用版本；用户主动要求检查/升级时调用collab-upgrade，不因插件新版本而自动改项目。任何接入操作均不维护个人或宿主持久记忆。

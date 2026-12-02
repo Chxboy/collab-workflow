@@ -16,11 +16,14 @@ export function ledgerBinding(root,project,env=process.env){
   const declared=project.ledger.path+'/'+project.ledger.workspace;
   const base=safe(root,project.ledger.path);
   const norm=p=>path.resolve(p).replace(/\\/g,'/').toLowerCase();
-  const data=env.TEAM_COLLAB_DATA_DIR,ws=env.TEAM_COLLAB_WORKSPACE,conflicts=[];
+  const data=env.TEAM_COLLAB_DATA_DIR,ws=env.TEAM_COLLAB_WORKSPACE,conflicts=[],warnings=[];
   if(data&&norm(data)!==norm(base))conflicts.push('TEAM_COLLAB_DATA_DIR');
   if(ws&&ws!==project.ledger.workspace)conflicts.push('TEAM_COLLAB_WORKSPACE');
+  if(!data)warnings.push('TEAM_COLLAB_DATA_DIR unset: runtime may use ../data/_default');
+  if(!ws)warnings.push('TEAM_COLLAB_WORKSPACE unset: runtime may fall back to _default');
   const stray=safe(root,project.ledger.path+'/_default');
-  return {declared,declared_base:base,env_data_dir:data||null,env_workspace:ws||null,ok:conflicts.length===0,conflicts,warnings:fs.existsSync(stray)?['stray default ledger present: '+project.ledger.path+'/_default']:[]};
+  if(fs.existsSync(stray))warnings.push('stray default ledger present: '+project.ledger.path+'/_default');
+  return {declared,declared_base:base,env_data_dir:data||null,env_workspace:ws||null,ok:conflicts.length===0,conflicts,warnings};
 }
 export function checkProject(root,{initial=false,env=process.env}={}){
   safe(root);const project=read(root,'.collab/project.json'),policy=read(root,project.hosts?.policy),local=read(root,project.hosts?.local);
@@ -35,7 +38,7 @@ export function checkProject(root,{initial=false,env=process.env}={}){
   const installationPath=safe(root,'.collab/installation.json');
   if(fs.existsSync(installationPath)){
     const installation=read(root,'.collab/installation.json');
-    if(!['0.2.0','0.3.0','0.3.1','0.3.2','0.3.3','0.3.4'].includes(installation.plugin_version)||installation.protocol_version!=='0.1.0'||installation.schema_version!==2||!Array.isArray(installation.managed_files))throw new Error('installation record invalid');
+    if(!['0.2.0','0.3.0','0.3.1','0.3.2','0.3.3','0.3.4','0.3.5'].includes(installation.plugin_version)||installation.protocol_version!=='0.1.0'||installation.schema_version!==2||!Array.isArray(installation.managed_files))throw new Error('installation record invalid');
     for(const row of installation.managed_files)if(!row.path.startsWith('.collab/')||sha(safe(root,row.path))!==row.sha256)throw new Error('installation managed file mismatch');
   }
   const owner=read(root,'.collab/testing/owner.json');if(owner.schema_version!==1||owner.project_id!==project.project_id||typeof owner.owner_id!=='string'||!/^[0-9a-f-]{36}$/i.test(owner.owner_id)||owner.testing_root!=='.collab/testing'||typeof owner.created_at!=='string'||!Number.isFinite(Date.parse(owner.created_at)))throw new Error('testing owner invalid');
@@ -45,6 +48,6 @@ export function checkProject(root,{initial=false,env=process.env}={}){
   if(!binding.ok)throw new Error('ledger environment conflicts with declared path: '+binding.conflicts.join(', ')+' (declared='+binding.declared+')');
   const baseline={'cards.json':{cards:{}},'receipts.json':{receipts:[],next_seq:1},'members.json':{members:{}},'notes.json':{notes:[]},'proposals.json':{proposals:{},next_seq:1},'workers.json':{workers:{}}};
   for(const [file,empty]of Object.entries(baseline)){const v=read(root,ledger+'/'+file);if(initial&&JSON.stringify(v)!==JSON.stringify(empty))throw new Error('initial ledger not empty '+file);}
-  return {status:'PASS_SCOPED',root,project_id:project.project_id,ledger:safe(root,ledger),workspace:project.ledger.workspace,initial,host:local.host_id,payload_files:lock.files.length,commands_declared:project.acceptance.commands.length,ledger_binding:binding,gate_review_enforced:false,live_hosts_verified:false};
+  return {status:'PASS_SCOPED',structure:'PASS',runtime_verified:false,ledger_bound:Boolean(process.env.TEAM_COLLAB_DATA_DIR&&process.env.TEAM_COLLAB_WORKSPACE),root,project_id:project.project_id,ledger:safe(root,ledger),workspace:project.ledger.workspace,initial,host:local.host_id,payload_files:lock.files.length,commands_declared:project.acceptance.commands.length,ledger_binding:binding,gate_review_enforced:false,live_hosts_verified:false};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{const [root,flag,...extra]=process.argv.slice(2);if(extra.length||(flag&&flag!=='--initial'))throw new Error('check-project.mjs ABSOLUTE_ROOT [--initial]');console.log(JSON.stringify(checkProject(root,{initial:flag==='--initial'}),null,2));}catch(e){console.error(JSON.stringify({error:e.message}));process.exitCode=1;}}

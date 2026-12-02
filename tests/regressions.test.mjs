@@ -40,7 +40,10 @@ await test('ledgerBinding rejects conflicting environment and accepts declared p
   assert.deepEqual(mod.ledgerBinding(root, project, {TEAM_COLLAB_DATA_DIR: path.join(root, 'elsewhere')}).conflicts, ['TEAM_COLLAB_DATA_DIR']);
   assert.deepEqual(mod.ledgerBinding(root, project, {TEAM_COLLAB_WORKSPACE: 'other'}).conflicts, ['TEAM_COLLAB_WORKSPACE']);
   fs.mkdirSync(path.join(root, '.collab/ledger/_default'), {recursive: true});
-  assert.equal(mod.ledgerBinding(root, project, {}).warnings.length, 1, 'stray default ledger is reported');
+  const w = mod.ledgerBinding(root, project, {}).warnings;
+  assert.equal(w.length, 3, 'unset env produces two warnings plus stray default');
+  assert.ok(w.some(x => x.includes('stray default ledger')), 'stray default ledger is reported');
+  assert.ok(w.some(x => x.includes('TEAM_COLLAB_WORKSPACE unset')), 'unset workspace warning present');
 });
 
 await test('upgrade scope whitelist: runtime and scripts in, protocol and ledger out', async () => {
