@@ -4,7 +4,8 @@
     {
       "name": "collab-workflow",
       "source": "./plugins/collab-workflow",
-      "version": "0.3.6"
+      "version": "0.3.6",
+      "icon": "https://raw.githubusercontent.com/Chxboy/collab-workflow/main/assets/collab-workflow/icon.png"
     }
   ]
 }
