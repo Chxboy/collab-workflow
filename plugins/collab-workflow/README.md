@@ -1,10 +1,18 @@
-# 协作框架技能插件 0.3.6
+# 协作框架技能插件 0.4.1
 
-本版是 0.3.5 的文档补丁：onboarding 明确 `.collab/README.md` 的检查命令必须用绝对路径示例。接入、委托设计与交接时按 [项目角色路由](references/role-routing.md) 选择项目实际采用的规则。
+本版把**四张角色卡并入插件**（`collab-core` / `collab-designer` / `collab-executor` / `collab-arbitrator`），插件现带 **10 个技能 + 2 个 agents + 1 个 command**；协议升到 **0.1.1**（新增 A5「锚带时效」：显式副本路径＋修复前完整 64 位 sha256＋失效声明）。接入、委托设计与交接时按 [项目角色路由](references/role-routing.md) 选择项目实际采用的规则。
 
 入口：启用插件后说“在当前项目初始化协作框架”，或调用 collab-onboard。宿主模型读取项目，再用原生文件工具建立 .collab；插件加载本身不会写项目。
 
-0.3.6 相对 0.3.5 的变化（协议仍为 0.1.0、配置 schema 仍为 2）：
+0.4.1 相对 0.3.6 的变化（协议 0.1.0→0.1.1、配置 schema 仍为 2）：
+- **角色卡并入**：`collab-core`（总则）、`collab-executor`（执行）、`collab-designer`（设计）、`collab-arbitrator`（裁决）从个人 skill 迁入插件 `skills/`；个人副本废弃，宿主 `~/.zcode/agents` 只保留启动器。
+- **agents / commands**：插件 `agents/` 提供 `collab-executor`、`collab-designer` 两个子代理规范源；`commands/collab-init`。
+- **A5 锚带时效**：执行回单锚三件齐全（显式副本路径＋修复前完整 64 位 sha256＋失效声明），缺一不通过。
+- **0.3.6 升级链**：新增 `compat/0.3.6.json` 与 `tests/fixtures/0.3.6`；支持 0.3.6→0.4.x 相邻升级。
+- **check-project**：版本白名单加入 0.4.0/0.4.1，协议接受 0.1.0/0.1.1。
+- **外厂 CLI 审计边界**：0.4.x 起「执行体必须罩 OS 笼且重测通过」；隔离单位＝命令执行（脑外、手内）。
+
+0.3.6 相对 0.3.5 的变化（协议 0.1.0、配置 schema 2）：
 - **README 命令示例**：`collab-onboard` 明确 `.collab/README.md` 的检查命令必须写绝对路径示例（Git Bash 用 `pwd -W`），不得写 `.`；`ledger-read` 同。
 - **升级链**：新增 `compat/0.3.5.json`；支持 0.3.5→0.3.6 相邻升级。
 
