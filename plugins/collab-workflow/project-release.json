@@ -1,5 +1,5 @@
 {
-  "plugin_version": "0.3.6",
+  "plugin_version": "0.4.0",
   "files": [
     {
       "path": ".collab/resources/framework/protocol/CORE.md",
@@ -7,15 +7,15 @@
     },
     {
       "path": ".collab/resources/framework/protocol/ROLES.md",
-      "sha256": "a491e8af696574c6da2f4eb253cbbbaeb3c7fcdcde37412a89e61c163d11b425"
+      "sha256": "5dd6825e2387023621c11cfeda4a5d150c6e4bc1bf5fa76cb8f483444cefe4e3"
     },
     {
       "path": ".collab/resources/framework/protocol/TEMPLATES.md",
-      "sha256": "bc21c1c1107268fcea7dbe4241913d8db406eb38e8f89b980526ccf9d1afe53f"
+      "sha256": "57f3404e7760bc1c0fa5b9542a1d955cbe877afde7a48b4317021f23475eca13"
     },
     {
       "path": ".collab/resources/framework/protocol/manifest.json",
-      "sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd"
+      "sha256": "16006f1a4df3d88c3f70bb19ba22411ffa5bb129a0e1993c766a8c0f722dfef0"
     },
     {
       "path": ".collab/resources/framework/project/CONFIG.md",
@@ -39,11 +39,11 @@
     },
     {
       "path": ".collab/resources/framework/project/examples/code-project.json",
-      "sha256": "57052be16cc06bd39980d92949a0d3f428179082fdc742648e9b7645ae5ff475"
+      "sha256": "eafbc254d0f511a3fae714fd388ed271eb6bc5418a7e525bc192aef1da189143"
     },
     {
       "path": ".collab/resources/framework/project/examples/document-project.json",
-      "sha256": "2e474e746807d62031ece21f6d18bb1bbd72019be991ca4d296edfafc3ece255"
+      "sha256": "f21a7e208cb274933413d876500f03cc53f9475bdd8ffc5b96ae46799e3ea789"
     },
     {
       "path": ".collab/resources/framework/project/examples/host-policy.json",
@@ -95,19 +95,19 @@
     },
     {
       "path": ".collab/protocol/releases/0.1.0/ROLES.md",
-      "sha256": "a491e8af696574c6da2f4eb253cbbbaeb3c7fcdcde37412a89e61c163d11b425"
+      "sha256": "5dd6825e2387023621c11cfeda4a5d150c6e4bc1bf5fa76cb8f483444cefe4e3"
     },
     {
       "path": ".collab/protocol/releases/0.1.0/TEMPLATES.md",
-      "sha256": "bc21c1c1107268fcea7dbe4241913d8db406eb38e8f89b980526ccf9d1afe53f"
+      "sha256": "57f3404e7760bc1c0fa5b9542a1d955cbe877afde7a48b4317021f23475eca13"
     },
     {
       "path": ".collab/protocol/releases/0.1.0/manifest.json",
-      "sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd"
+      "sha256": "16006f1a4df3d88c3f70bb19ba22411ffa5bb129a0e1993c766a8c0f722dfef0"
     },
     {
       "path": ".collab/payload.lock.json",
-      "sha256": "84f46db603cb50abef6448c7c28a74b1bf251a2c997792b017ab2ccd7be87b48"
+      "sha256": "3af0e0b86af2a66366b3b7c4b1cb9acca795416f4fa1cbf6b35c4e105f018b39"
     },
     {
       "path": ".collab/scripts/check-project.mjs",
@@ -119,8 +119,8 @@
     }
   ],
   "installation": {
-    "plugin_version": "0.3.6",
-    "protocol_version": "0.1.0",
+    "plugin_version": "0.4.0",
+    "protocol_version": "0.1.1",
     "schema_version": 2,
     "managed_files": [
       {
@@ -129,15 +129,15 @@
       },
       {
         "path": ".collab/resources/framework/protocol/ROLES.md",
-        "sha256": "a491e8af696574c6da2f4eb253cbbbaeb3c7fcdcde37412a89e61c163d11b425"
+        "sha256": "5dd6825e2387023621c11cfeda4a5d150c6e4bc1bf5fa76cb8f483444cefe4e3"
       },
       {
         "path": ".collab/resources/framework/protocol/TEMPLATES.md",
-        "sha256": "bc21c1c1107268fcea7dbe4241913d8db406eb38e8f89b980526ccf9d1afe53f"
+        "sha256": "57f3404e7760bc1c0fa5b9542a1d955cbe877afde7a48b4317021f23475eca13"
       },
       {
         "path": ".collab/resources/framework/protocol/manifest.json",
-        "sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd"
+        "sha256": "16006f1a4df3d88c3f70bb19ba22411ffa5bb129a0e1993c766a8c0f722dfef0"
       },
       {
         "path": ".collab/resources/framework/project/CONFIG.md",
@@ -161,11 +161,11 @@
       },
       {
         "path": ".collab/resources/framework/project/examples/code-project.json",
-        "sha256": "57052be16cc06bd39980d92949a0d3f428179082fdc742648e9b7645ae5ff475"
+        "sha256": "eafbc254d0f511a3fae714fd388ed271eb6bc5418a7e525bc192aef1da189143"
       },
       {
         "path": ".collab/resources/framework/project/examples/document-project.json",
-        "sha256": "2e474e746807d62031ece21f6d18bb1bbd72019be991ca4d296edfafc3ece255"
+        "sha256": "f21a7e208cb274933413d876500f03cc53f9475bdd8ffc5b96ae46799e3ea789"
       },
       {
         "path": ".collab/resources/framework/project/examples/host-policy.json",
@@ -217,19 +217,19 @@
       },
       {
         "path": ".collab/protocol/releases/0.1.0/ROLES.md",
-        "sha256": "a491e8af696574c6da2f4eb253cbbbaeb3c7fcdcde37412a89e61c163d11b425"
+        "sha256": "5dd6825e2387023621c11cfeda4a5d150c6e4bc1bf5fa76cb8f483444cefe4e3"
       },
       {
         "path": ".collab/protocol/releases/0.1.0/TEMPLATES.md",
-        "sha256": "bc21c1c1107268fcea7dbe4241913d8db406eb38e8f89b980526ccf9d1afe53f"
+        "sha256": "57f3404e7760bc1c0fa5b9542a1d955cbe877afde7a48b4317021f23475eca13"
       },
       {
         "path": ".collab/protocol/releases/0.1.0/manifest.json",
-        "sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd"
+        "sha256": "16006f1a4df3d88c3f70bb19ba22411ffa5bb129a0e1993c766a8c0f722dfef0"
       },
       {
         "path": ".collab/payload.lock.json",
-        "sha256": "84f46db603cb50abef6448c7c28a74b1bf251a2c997792b017ab2ccd7be87b48"
+        "sha256": "3af0e0b86af2a66366b3b7c4b1cb9acca795416f4fa1cbf6b35c4e105f018b39"
       },
       {
         "path": ".collab/scripts/check-project.mjs",

@@ -13,7 +13,7 @@
 | 包边界 | `package.manifest.json` | 不含 `.collab/`、`data/`、`.mimosa`、绝对路径 |
 | 条文覆盖 | `测试仓库/tools/check-coverage.mjs` | exit 0（match 唯一命中＋验证锚可解析） |
 
-脚本任一失败即停，先修再发。记忆目录可用 `COLLAB_MEMORY_DIR` 覆盖。
+脚本任一失败即停，先修再发。记忆目录必须用 `COLLAB_MEMORY_DIR` 指定；未设则跳过记忆检查（脚本不写死本机路径）。
 
 ## 二、需要人判的三项
 

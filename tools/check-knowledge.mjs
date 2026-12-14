@@ -39,7 +39,11 @@ function checkLinks() {
 }
 
 function checkMemory() {
-  const dir = process.env.COLLAB_MEMORY_DIR ?? 'C:/Users/cx/.zcode/cli/memories/projects/collab-sandbox-f6ea9b5a861f6f76/memory';
+  const dir = process.env.COLLAB_MEMORY_DIR;
+  if (!dir) {
+    notes.push('记忆检查跳过：COLLAB_MEMORY_DIR 未设');
+    return;
+  }
   const idx = path.join(dir, 'MEMORY.md');
   if (!fs.existsSync(idx)) {
     notes.push('记忆索引不存在（跳过）');
@@ -51,6 +55,24 @@ function checkMemory() {
   const unindexed = files.filter((f) => !links.includes(f));
   if (unindexed.length) failures.push(`记忆文件未入索引：${unindexed.join('、')}`);
   notes.push(`记忆索引 ${links.length} 条 / 记忆文件 ${files.length} 个`);
+}
+
+function checkSkillPointer() {
+  const home = process.env.USERPROFILE || process.env.HOME;
+  const dir = process.env.COLLAB_SKILLS_DIR || (home ? path.join(home, '.zcode', 'skills') : null);
+  if (!dir) {
+    notes.push('技能漂移检查跳过：COLLAB_SKILLS_DIR 未设且无 HOME');
+    return;
+  }
+  const card = path.join(dir, 'collab-executor', 'SKILL.md');
+  if (!fs.existsSync(card)) {
+    notes.push(`技能漂移检查跳过：${card} 不存在`);
+    return;
+  }
+  const text = fs.readFileSync(card, 'utf8');
+  const pointer = 'resources/framework/protocol/ROLES.md';
+  if (!text.includes(pointer)) failures.push(`个人卡与协议真源漂移：${card} 缺指针 ${pointer}`);
+  else notes.push('个人卡指向协议真源');
 }
 
 function checkVersions() {
@@ -92,6 +114,7 @@ function checkCoverage() {
 
 checkLinks();
 checkMemory();
+checkSkillPointer();
 checkVersions();
 checkManifest();
 checkCoverage();

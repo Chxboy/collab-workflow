@@ -5,7 +5,7 @@
   "protocol": {
     "version": "0.1.0",
     "path": ".collab/protocol/releases/0.1.0",
-    "manifest_sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd"
+    "manifest_sha256": "16006f1a4df3d88c3f70bb19ba22411ffa5bb129a0e1993c766a8c0f722dfef0"
   },
   "authority_docs": [
     "DESIGN.md"

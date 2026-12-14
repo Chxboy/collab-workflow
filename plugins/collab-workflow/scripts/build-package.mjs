@@ -22,7 +22,8 @@ const baseline=read('compat/0.1.0.json').files.map(r=>r.path);
 const known=new Set(baseline);
 for(const row of read('payload.lock.json').files)if(!known.has('.collab/'+row.path)){known.add('.collab/'+row.path);baseline.push('.collab/'+row.path);}
 const files=baseline.map(p=>({path:p,sha256:sha(path.join(root,srcOf(p)))}));
-const installation={plugin_version:version,protocol_version:'0.1.0',schema_version:2,managed_files:files};
+const protocolVersion=read('resources/framework/protocol/manifest.json').version;
+const installation={plugin_version:version,protocol_version:protocolVersion,schema_version:2,managed_files:files};
 save('project-release.json',{plugin_version:version,files,installation});save('installation.template.json',installation);
 // payload.lock 是载荷字节的独立清单（不随构建重算）；与现势字节不符时拒绝构建，
 // 避免"升级换了 runtime 但项目侧 payload.lock 仍旧"的自相矛盾包。

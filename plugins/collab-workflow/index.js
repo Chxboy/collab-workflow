@@ -2,7 +2,7 @@
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 export const name='collab-workflow';export const inject=['skills'];
 const root=path.dirname(fs.realpathSync(fileURLToPath(import.meta.url)));
-export const SKILLS=['collab-onboard','collab-completion-check','collab-parallel-work','collab-context-handoff','collab-upgrade','collab-design'];
+export const SKILLS=['collab-onboard','collab-completion-check','collab-parallel-work','collab-context-handoff','collab-upgrade','collab-design','collab-core','collab-designer','collab-executor','collab-arbitrator'];
 export function parseSkill(text){
   const match=/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(text);if(!match)throw new Error('simple skill frontmatter required');
   const fields={};for(const line of match[1].split(/\r?\n/)){
