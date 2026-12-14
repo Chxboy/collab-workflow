@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "project_id": "code-example",
+  "kind": "code",
+  "protocol": {
+    "version": "0.1.0",
+    "path": ".collab/protocol/releases/0.1.0",
+    "manifest_sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd"
+  },
+  "authority_docs": [
+    "DESIGN.md"
+  ],
+  "scope": {
+    "read": [
+      "."
+    ],
+    "write": [
+      "src"
+    ],
+    "protected": [
+      ".collab/protocol/releases"
+    ]
+  },
+  "ledger": {
+    "backend": "team-cli",
+    "workspace": "code-example",
+    "path": ".collab/ledger"
+  },
+  "review": {
+    "mode": "off"
+  },
+  "hosts": {
+    "policy": ".collab/hosts/policy.json",
+    "local": ".collab/hosts/local.json",
+    "allowed": [
+      "dsh",
+      "codex",
+      "zcode"
+    ]
+  },
+  "acceptance": {
+    "criteria": [
+      "项目既有正确路径与本次变化均有验证证据"
+    ],
+    "commands": [
+      {
+        "executable": "node",
+        "args": [
+          "--test",
+          "tests"
+        ],
+        "cwd": "."
+      }
+    ]
+  }
+}

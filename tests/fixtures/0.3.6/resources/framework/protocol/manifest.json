@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "status": "candidate",
+  "files": [
+    {
+      "path": "CORE.md",
+      "sha256": "cdc3ef05850b124ceeb78363c3e3c447c2852b02615db90c816e90c071970b41"
+    },
+    {
+      "path": "ROLES.md",
+      "sha256": "a491e8af696574c6da2f4eb253cbbbaeb3c7fcdcde37412a89e61c163d11b425"
+    },
+    {
+      "path": "TEMPLATES.md",
+      "sha256": "bc21c1c1107268fcea7dbe4241913d8db406eb38e8f89b980526ccf9d1afe53f"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "team-collab-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CLI shell over team-collab-engine state machine (no MCP, exit-code enforcement)",
+  "main": "src/team.js",
+  "bin": { "team": "src/team.js" },
+  "scripts": { "test": "node test/e2e-cli.test.js" },
+  "license": "ISC"
+}

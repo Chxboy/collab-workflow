@@ -1,11 +1,11 @@
 {
   "name": "collab-workflow",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "state": "candidate",
   "files": [
     {
       "path": ".zcode-plugin/plugin.json",
-      "sha256": "10c382b8bea802114ce92ef644ab107223ca2b04a9d5c03d9d990134b225177b",
+      "sha256": "176b835f7d344e2f0580d7688af84e0d952d6e03689c253b926279356ee6737c",
       "bytes": 132
     },
     {
@@ -69,6 +69,11 @@
       "bytes": 9793
     },
     {
+      "path": "compat/0.3.6.json",
+      "sha256": "324a25ec6370a60fe1f9b6041ba124bd05cc5efc8281c2e1d147cdbb04fc7dcf",
+      "bytes": 9793
+    },
+    {
       "path": "cordis.patch.yml",
       "sha256": "969656627e21220f15ee11718b235c4ca7a64c81ee554966f92aff17cfc97556",
       "bytes": 64
@@ -85,7 +90,7 @@
     },
     {
       "path": "installation.template.json",
-      "sha256": "f8146663a4bfa59b2596375fcc31ebb90026401c9db4c125bf29419c4cefcc07",
+      "sha256": "fe26d8a543607c6d64a5f8c2932049531f15b01bda1273360b41b5f9ea3c8d29",
       "bytes": 4796
     },
     {
@@ -95,7 +100,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "c0e9f3b248fe9663ea8ff3ebd572b10a6befb76868f12dfa008ca3d898ed9739",
+      "sha256": "dfe141c929de0656b4ee4ab07dc76db5f3ad800897ddba8feabe8a1f24563b70",
       "bytes": 287
     },
     {
@@ -105,12 +110,12 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "e6cc3b41eaa644a36fb936feca29b53904809868de92c01094f793b0b9aced9f",
+      "sha256": "4d6db896cce0c61f1dac9afcfa6b2122cd6d46dae61e5411c565620d546ca526",
       "bytes": 578
     },
     {
       "path": "project-release.json",
-      "sha256": "d15038006384c76f882d701db9785985d4b97b8ad010c1c16bb01d0793f394e3",
+      "sha256": "36a030b04288575766e307dae1f8c9103e1d1599e91c1263454a72c850b52e78",
       "bytes": 9793
     },
     {
@@ -280,8 +285,8 @@
     },
     {
       "path": "scripts/check-project.mjs",
-      "sha256": "a081c8676cdad7b379aaeb28da5451691fc3520de38866184e4b1b632a6cab19",
-      "bytes": 6566
+      "sha256": "566798b261d8820d7058b906cdf3c76cc2ef9a94c562cea498121e686cdcd654",
+      "bytes": 6601
     },
     {
       "path": "scripts/ledger-read.mjs",
@@ -347,6 +352,11 @@
       "path": "skills/collab-upgrade/SKILL.md",
       "sha256": "d66dfa0c1d6601554262a82b7481c0bfb80656feb11bb914d8f8b70e7f29b77e",
       "bytes": 3942
+    },
+    {
+      "path": "skills/index.json",
+      "sha256": "233405366dc022dd17fe672a4a8adf3da498aebd59a8cd12e7cb71beed71024f",
+      "bytes": 815
     },
     {
       "path": "sources.lock.json",

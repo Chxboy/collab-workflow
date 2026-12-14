@@ -1,5 +1,5 @@
 {
-  "plugin_version": "0.4.0",
+  "plugin_version": "0.4.1",
   "protocol_version": "0.1.1",
   "schema_version": 2,
   "managed_files": [
@@ -113,7 +113,7 @@
     },
     {
       "path": ".collab/scripts/check-project.mjs",
-      "sha256": "a081c8676cdad7b379aaeb28da5451691fc3520de38866184e4b1b632a6cab19"
+      "sha256": "566798b261d8820d7058b906cdf3c76cc2ef9a94c562cea498121e686cdcd654"
     },
     {
       "path": ".collab/scripts/ledger-read.mjs",

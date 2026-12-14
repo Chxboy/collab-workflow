@@ -1,0 +1,14 @@
+{
+  "skills": [
+    { "name": "collab-onboard", "version": "0.4.1", "files": ["SKILL.md"] },
+    { "name": "collab-completion-check", "version": "0.4.1", "files": ["SKILL.md"] },
+    { "name": "collab-parallel-work", "version": "0.4.1", "files": ["SKILL.md"] },
+    { "name": "collab-context-handoff", "version": "0.4.1", "files": ["SKILL.md"] },
+    { "name": "collab-upgrade", "version": "0.4.1", "files": ["SKILL.md"] },
+    { "name": "collab-design", "version": "0.4.1", "files": ["SKILL.md"] },
+    { "name": "collab-core", "version": "0.4.1", "files": ["SKILL.md"] },
+    { "name": "collab-designer", "version": "0.4.1", "files": ["SKILL.md"] },
+    { "name": "collab-executor", "version": "0.4.1", "files": ["SKILL.md"] },
+    { "name": "collab-arbitrator", "version": "0.4.1", "files": ["SKILL.md"] }
+  ]
+}

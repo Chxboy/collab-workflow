@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "project_id": "document-example",
+  "kind": "document",
+  "protocol": {
+    "version": "0.1.0",
+    "path": ".collab/protocol/releases/0.1.0",
+    "manifest_sha256": "664c5dd3cf93ba08529ff68483eba4b98c869006510ba61510f7752edf42cbbd"
+  },
+  "authority_docs": [
+    "EDITORIAL.md"
+  ],
+  "scope": {
+    "read": [
+      "."
+    ],
+    "write": [
+      "docs"
+    ],
+    "protected": [
+      ".collab/protocol/releases"
+    ]
+  },
+  "ledger": {
+    "backend": "team-cli",
+    "workspace": "document-example",
+    "path": ".collab/ledger"
+  },
+  "review": {
+    "mode": "off"
+  },
+  "hosts": {
+    "policy": ".collab/hosts/policy.json",
+    "local": ".collab/hosts/local.json",
+    "allowed": [
+      "dsh",
+      "codex",
+      "zcode"
+    ]
+  },
+  "acceptance": {
+    "criteria": [
+      "内容符合项目审校判据且引用可追溯"
+    ],
+    "commands": []
+  }
+}

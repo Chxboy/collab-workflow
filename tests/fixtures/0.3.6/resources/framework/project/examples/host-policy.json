@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "allowed": [
+    "dsh",
+    "codex",
+    "zcode"
+  ],
+  "route_priority": [
+    "subagent",
+    "session",
+    "tool"
+  ],
+  "manual_fallback": true
+}
